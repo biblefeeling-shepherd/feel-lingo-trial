@@ -36,12 +36,12 @@ button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 button.main{background:var(--lamp);border-color:var(--lamp);color:#2a2116;font-weight:700}
 button.rec{background:var(--rose);border-color:var(--rose);color:#2b1a18;font-weight:700}
 button.small{min-height:36px;padding:4px 12px;font-size:14px}
-button.pick-ok{background:#2f5e4a;border-color:var(--ok)}
-button.pick-no{border-color:var(--no);opacity:.7}
+button.picked{border-color:var(--lamp);background:rgba(242,183,122,.16)}
+button.dim{opacity:.55}
 button:disabled{cursor:default}
 button[hidden]{display:none}
 .fb{margin:8px 0 0;font-size:15px}
-.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.fb.ok{color:var(--ink)}.fb.no{color:var(--soft)}
 .who{font-size:13px;color:var(--soft);margin:0 0 2px}
 .en{font:700 21px/1.4 "Zen Maru Gothic",sans-serif;margin:0}
 .ja{font:500 16px/1.5 "Zen Maru Gothic",sans-serif;color:var(--soft);margin:4px 0 0}
@@ -57,7 +57,7 @@ button[hidden]{display:none}
 .bar{display:inline-block;height:8px;border-radius:4px;background:var(--lamp);vertical-align:middle;margin-inline-start:6px}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
 #showJa{min-height:36px;padding:4px 12px;font-size:13px}
-#showJa[aria-pressed=true]{background:#2f5e4a;border-color:var(--ok)}
+#showJa[aria-pressed=true]{background:rgba(242,183,122,.16);border-color:var(--lamp)}
 .stat{font-size:14px;color:var(--soft);margin:6px 0 0;min-height:1.2em}
 .end li{margin:6px 0}
 button.playing{background:var(--rose);border-color:var(--rose);color:#2b1a18}
@@ -66,21 +66,29 @@ button.playing{background:var(--rose);border-color:var(--rose);color:#2b1a18}
 .big .ico span{font-size:16px}
 .kara span{transition:color .15s}
 .kara .lit{color:var(--lamp)}
-.kara .miss{color:var(--no);text-decoration:underline}
+.kara .miss{text-decoration:underline dotted var(--lamp);text-underline-offset:5px;text-decoration-thickness:2px}
 @media(prefers-reduced-motion:reduce){.kara span{transition:none}}
 .kb{margin-top:10px}
 .kb input{flex:1 1 200px;font:16px/1.4 "Zen Maru Gothic",sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
 .kb input:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
 .drill{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
 .drill h3{font-size:15px;margin:0 0 6px;font-weight:700}
-.wchip{font:700 17px/1.2 "Zen Maru Gothic",sans-serif;border-color:var(--no);color:var(--no);background:rgba(242,165,142,.08)}
-.wchip.got{border-color:var(--ok);color:var(--ok);background:rgba(159,216,166,.1)}
+.wchip{font:700 17px/1.2 "Zen Maru Gothic",sans-serif;border-color:var(--line);color:var(--ink)}
+.wchip.got{border-color:var(--lamp);box-shadow:0 0 12px rgba(242,183,122,.55);background:rgba(242,183,122,.14)}
 .wchip[aria-pressed=true]{outline:2px solid var(--lamp);outline-offset:2px}
 .wpr{margin-top:10px}
 .wpr .wbig{font:700 28px/1.2 "Zen Maru Gothic",sans-serif;margin:0;letter-spacing:.02em}
 .wbig span[aria-hidden]{color:var(--soft);margin:0 4px;font-weight:500}
 .syl{transition:color .15s}.syl.on{color:var(--lamp)}
 .wchip span[aria-hidden]{margin:0 2px;opacity:.6}
+.react{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:8px 10px;border-radius:14px;background:rgba(242,183,122,.08)}
+.react svg{flex:none}
+.react p{margin:0;font-size:15px}
+.react .think{color:var(--soft);font-size:13px;margin-bottom:2px}
+.nod svg{animation:nod .5s ease-in-out 2}
+@keyframes nod{50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.nod svg{animation:none}}
+.react.glow{box-shadow:0 0 14px rgba(242,183,122,.35)}
 </style>
 </head>
 <body>
@@ -116,13 +124,13 @@ const R=[
  from:["不安",4],to:["更慌",5],after:"Mia 是好意，可是一口氣給太多建議，娜娜又把筆記拿起來了。"},
 {t:"晚上 9:50，小雨",guess:true,
  scene:"娜娜緊抓著筆記，Mia 還想再說下去。",
- q1:{a:"慌張",o:["平靜","開心","慌張","無聊"],why:"建議越多，她越覺得自己還沒準備好。"},
+ q1:{a:"慌張",o:["平靜","開心","慌張","無聊"],why:"建議越多，她越覺得自己還沒準備好。",face:"panic",inner:"Mia 說的我都知道……可是越聽越覺得，我根本還沒準備好。"},
  nana:{en:"Mia, you're making me even more nervous.",ja:"ミア、そう言われると余計緊張しちゃう。",zh:"Mia，你這樣講我更緊張了。",mood:"慌張",lv:5,to:"Mia",tone:"不是生氣，是快撐不住",audio:""},
  q2:{a:"愧疚",o:["生氣","愧疚","開心","好笑"],why:"Mia 愣了一下，發現自己的好意變成壓力，有點愧疚。"},
  choice:[
-  {en:"Don't be nervous. Just relax!",ja:"緊張しないで。リラックスすればいいよ！",zh:"不要緊張，放輕鬆就好！",why:"叫一個正在慌的人「別緊張」，等於說她的感受不對，通常沒什麼用。"},
-  {en:"Sorry, that was too much. Forget all that. I believe in you. You always understand how people feel.",ja:"ごめん、言いすぎた。今のは全部忘れて。ナナなら大丈夫って信じてる。人の気持ちがいつもわかるもんね。",zh:"對不起，我講太多了。剛剛那些都忘掉。我相信你。你一直都很懂別人的感受。",why:"先道歉、不再給建議，再說出相信她的理由，娜娜會覺得被接住。",story:true},
-  {en:"I was just trying to help! Fine, I'll stop talking.",ja:"手伝おうとしただけなのに！わかった、もう何も言わない。",zh:"我只是想幫你耶！好啦，我不講了。",why:"聽起來有點委屈和不耐煩，娜娜會覺得自己做錯事，更不安。"}],
+  {en:"Don't be nervous. Just relax!",ja:"緊張しないで。リラックスすればいいよ！",zh:"不要緊張，放輕鬆就好！",why:"叫一個正在慌的人「別緊張」，等於說她的感受不對，通常沒什麼用。",face:"uneasy",inner:"說得容易……我就是放鬆不下來啊。"},
+  {en:"Sorry, that was too much. Forget all that. I believe in you. You always understand how people feel.",ja:"ごめん、言いすぎた。今のは全部忘れて。ナナなら大丈夫って信じてる。人の気持ちがいつもわかるもんね。",zh:"對不起，我講太多了。剛剛那些都忘掉。我相信你。你一直都很懂別人的感受。",why:"先道歉、不再給建議，再說出相信她的理由，娜娜會覺得被接住。",story:true,face:"relieved",inner:"她不再塞建議給我了……有人相信我，心裡鬆了一點。"},
+  {en:"I was just trying to help! Fine, I'll stop talking.",ja:"手伝おうとしただけなのに！わかった、もう何も言わない。",zh:"我只是想幫你耶！好啦，我不講了。",why:"聽起來有點委屈和不耐煩，娜娜會覺得自己做錯事，更不安。",face:"tense",inner:"是我說錯話了嗎？現在連 Mia 都不開心了……"}],
  mia:{en:"Sorry, that was too much. Forget all that. I believe in you. You always understand how people feel.",ja:"ごめん、言いすぎた。今のは全部忘れて。ナナなら大丈夫って信じてる。人の気持ちがいつもわかるもんね。",zh:"對不起，我講太多了。剛剛那些都忘掉。我相信你。你一直都很懂別人的感受。",mood:"愧疚，轉成溫柔",lv:3,to:"娜娜",got:"被相信",tone:"先停一拍，聲音放軟",audio:""},
  from:["慌張",5],to:["鬆一口氣",3],after:"Mia 坐到她旁邊。娜娜把筆記放回茶几，終於吐了一口氣。"},
 {t:"晚上 10:00，雨變小",
@@ -328,12 +336,12 @@ const lineHTML=(l,name)=>`<p class="who">${name} 對 ${l.to} 說</p><p class="en
 <ul class="tags"><li>心情：${l.mood}（${l.lv}/5）</li>${l.got?`<li>娜娜聽到的感受：${l.got}</li>`:""}<li>配音提示：${l.tone}</li></ul>`;
 /* 心情題：一場只在關鍵回合猜一次 */
 const quiz=(title,q,who,next)=>{
- const d=add(`<h2>${title}</h2><div class="chips">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row" hidden><button class="main" data-a="go">繼續</button></div>`);
+ const d=add(`<h2>${title}</h2><div class="chips">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div><div class="row" hidden><button class="main" data-a="go">繼續</button></div>`);
  const fb=d.querySelector(".fb"),row=d.querySelector(".row"),go=d.querySelector('[data-a="go"]');
  /* 選了就算數，不能改，故事直接往前 */
- d.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{d.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);
-  const right=b.dataset.o===q.a;b.classList.add(right?"pick-ok":"pick-no");
-  fb.className="fb "+(right?"ok":"no");fb.textContent=right?"✓ "+q.why:`故事裡的${who==="nana"?"娜娜":"Mia"}是「${q.a}」。${q.why}`;row.hidden=false;});
+ d.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{d.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;if(x!==b)x.classList.add("dim")});
+  b.classList.add("picked");const name=who==="nana"?"娜娜":"Mia";
+  fb.className="fb";fb.innerHTML=(b.dataset.o===q.a?`你也感覺到了，${name}現在是「${q.a}」。`:`你感覺是「${esc(b.dataset.o)}」。聽聽${name}心裡怎麼說：`)+react(who,q.face||"tense",name+"心裡想",esc(q.inner||q.why))+`<p class="hint">${esc(q.why)}</p>`;row.hidden=false;});
  go.onclick=()=>{go.disabled=true;row.hidden=true;next();};};
 const ICON_SM='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 /* 聽使用者念：先用 Claude 聽寫，沒有就用瀏覽器的語音辨識 */
@@ -414,11 +422,17 @@ const sayWord=async(w,st,btn,box)=>{
  if(my!==token)return;mark(-1);okAny=(await sayOne(w,.55,my))||okAny;
  if(my!==token)return;mark(null);setBtn(btn,false);curBtn=null;
  if(!okAny&&st)noSound(st,"語音放不出來");};
+/* 小頭像：選完之後用娜娜（或 Mia）的表情和心裡話回應，不打勾也不打叉 */
+const mini=(who,k)=>{const nana=who==="nana",hc=nana?NANA_HAIR:MIA_HAIR;
+ const back=nana?`<path d="M-23 -2 Q-27 30 -17 36 L17 36 Q27 30 23 -2 Z" fill="${hc}"/>`:`<path d="M-23 -2 Q-25 18 -16 21 L16 21 Q25 18 23 -2 Z" fill="${hc}"/>`;
+ const front=nana?`<path d="M-22 2 Q-21 -25 0 -24 Q21 -25 22 2 Q13 -11 3 -9 Q-9 -14 -22 2 Z" fill="${hc}"/>`:`<path d="M-22 1 Q-19 -26 4 -24 Q23 -21 22 3 Q9 -13 -5 -8 Q-14 -4 -22 1 Z" fill="${hc}"/>`;
+ return `<svg viewBox="-30 -30 60 64" width="48" height="52" aria-hidden="true">${back}<circle r="21" fill="${SK}"/>${front}${face(0,0,k)}</svg>`;};
+const react=(who,k,head,text,cls="")=>`<div class="react ${cls}">${mini(who,k)}<div>${head?`<p class="think">${head}</p>`:""}<p>${text}</p></div></div>`;
 const readAlong=(line,next)=>{
  const d=add(`<h2>聽娜娜說，然後跟著念一遍</h2>${lineHTML(line,"娜娜")}
  <div class="big"><button class="ico main" data-a="play">${ICON_SPK}<span>娜娜念</span></button><button class="ico rec" data-a="rec">${ICON_MIC}<span>我來念</span></button></div>
  <div class="row"><button class="small" data-a="slow">娜娜慢慢念</button><button class="small" data-a="skip">先跳過這句</button></div>
- <p class="stat" aria-live="polite"></p><p class="heard" aria-live="polite"></p>
+ <p class="stat" aria-live="polite"></p><div class="heard" aria-live="polite"></div>
  <div class="drill" hidden><h3>這幾個字沒聽清楚，點一個來單獨練</h3><p class="hint" style="margin:0 0 6px">字會拆成音節，先一節一節念，再整個字念。</p><div class="chips wl"></div>
   <div class="wpr" hidden><p class="wbig" lang="en"></p><div class="row"><button class="main small" data-w="play">${ICON_SM} <span class="lbl">一節一節慢慢聽</span></button><button class="rec small" data-w="rec">念這個字</button></div><p class="fb wfb" aria-live="polite"></p></div>
   <p class="hint">練好了，可以按上面的「整句再念一次」。</p></div>
@@ -460,7 +474,7 @@ const readAlong=(line,next)=>{
   wctl=listen({start:()=>{wrec.textContent="念完按這裡";wfb.className="fb wfb";wfb.textContent="請念：「"+w+"」";},
    live:t=>{wfb.textContent="聽到："+t;},
    done:t=>{wrec.textContent="再念一次";
-    if(t&&check(w,t).ok){wfb.className="fb wfb ok";wfb.textContent="✓ 念對了";got.add(w.toLowerCase());if(chip)chip.classList.add("got");
+    if(t&&check(w,t).ok){wfb.className="fb wfb ok";wfb.textContent="娜娜：「嗯，這個字念到了。」";got.add(w.toLowerCase());if(chip)chip.classList.add("got");
      const left=missWords().filter(x=>!got.has(x.toLowerCase()));if(!left.length&&!passed)heard.innerHTML=`這幾個字都練好了，按上面的「整句再念一次」試試看。`;}
     else{wfb.className="fb wfb no";wfb.textContent=t?`再試一次，聽到：${t}`:"沒有聽到聲音，再試一次。";}},
    none:()=>{wrec.textContent="念這個字";wfb.className="fb wfb no";wfb.textContent="沒有聽到聲音，再試一次。";},
@@ -475,9 +489,9 @@ const readAlong=(line,next)=>{
   if(/[぀-ヿ㐀-鿿]/.test(said)&&!/[a-z]{3}/i.test(said)){heard.textContent="聽成中文或日文了，請用英文再念一次。";return;}
   tries++;const res=light(said,true);const list=missWords();recLbl.textContent="整句再念一次";
   if(res.ok){passed=true;
-   heard.innerHTML=`<span class="fb ok">✓ 念對了</span>${list.length?"　紅色底線的字可以再單獨練一下。":""}<br>聽到：${esc(said)}`;
+   heard.innerHTML=react("nana","happy","",`娜娜點點頭：「對，就是這樣。」${list.length?"<br>畫虛線的字可以再單獨練一下。":""}`,"nod glow")+`<p class="hint">聽到：${esc(said)}</p>`;
    showDrill(list);showNext("");}
-  else{heard.innerHTML=`<span class="fb no">差有點多</span>　先練紅色底線的字，再整句念一次。<br>聽到：${esc(said)}`;
+  else{heard.innerHTML=react("nana","gentle","",`娜娜：「有幾個字沒聽清楚，我們先一起練畫虛線的字，再整句念一次。」`)+`<p class="hint">聽到：${esc(said)}</p>`;
    showDrill(list);
    if(tries>=2)showNext("沒念到的字會記下來，最後一起複習。");}};
  kb.querySelector('[data-a="chk"]').onclick=()=>judge(inp.value);
@@ -505,11 +519,11 @@ const miaReply=(line,next)=>{
  const go=d.querySelector('[data-a="go"]');go.onclick=()=>{go.disabled=true;stopAll();next();};};
 /* 選了就算數，不能改 */
 const choose=(rd,next)=>{
- const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2><p class="hint">選了就不能改，故事會照著往下走。</p>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px;display:block">${esc(c.en)}</span><span class="ja" style="display:block"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh" style="display:block">${esc(c.zh)}</span></button>`).join("")}<p class="fb" aria-live="polite"></p><div class="row" hidden><button class="main" data-a="go">聽 Mia 怎麼說</button></div>`);
+ const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2><p class="hint">選了就不能改，故事會照著往下走。</p>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px;display:block">${esc(c.en)}</span><span class="ja" style="display:block"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh" style="display:block">${esc(c.zh)}</span></button>`).join("")}<div class="fb" aria-live="polite"></div><div class="row" hidden><button class="main" data-a="go">聽 Mia 怎麼說</button></div>`);
  const fb=d.querySelector(".fb"),row=d.querySelector(".row"),go=d.querySelector('[data-a="go"]');
  d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const c=rd.choice[+b.dataset.i];d.querySelectorAll(".opt").forEach(x=>x.disabled=true);
-  if(c.story){b.classList.add("pick-ok");fb.className="fb ok";fb.textContent="✓ 故事裡的 Mia 就是這樣說的。"+c.why;}
-  else{b.classList.add("pick-no");fb.className="fb no";fb.textContent=c.why+" 故事裡的 Mia 換了一種說法。";}
+  b.classList.add("picked");d.querySelectorAll(".opt").forEach(x=>{if(x!==b)x.classList.add("dim")});
+  fb.className="fb";fb.innerHTML=react("nana",c.face||"tense","娜娜聽到這句，心裡想",esc(c.inner||""))+`<p class="hint">${esc(c.why)}</p>`+(c.story?"":`<p class="hint">故事裡的 Mia 說了另一句，接下來一起聽聽看。</p>`);
   row.hidden=false;});
  go.onclick=()=>{go.disabled=true;row.hidden=true;next();};};
 const shift=(rd,next)=>{
@@ -520,7 +534,7 @@ const shift=(rd,next)=>{
 const ending=()=>{r=R.length;drawDots();cap.innerHTML="<b>第一集完成</b>";
  const rv=[...review.values()];
  const d=add(`<h2>娜娜這一晚的心情</h2><ul class="end">${R.map((x,i)=>`<li>回合 ${i+1}：${x.from[0]} → ${x.to[0]}<span class="bar" style="width:${x.to[1]*14}px"></span></li>`).join("")}</ul><p class="zh">Mia 一開始是好意，卻講太多；換一種說法後，娜娜才放心。</p>
- ${rv.length?`<div class="drill"><h3>要再練的字（點一下，一節一節慢慢聽）</h3><div class="chips">${rv.map(w=>`<button class="wchip" data-keep data-w="${esc(w)}" lang="en">${sylHTML(w)}</button>`).join("")}</div><p class="stat" aria-live="polite"></p></div>`:`<p class="fb ok">每一句都念到了！</p>`}
+ ${rv.length?`<div class="drill"><h3>要再練的字（點一下，一節一節慢慢聽）</h3><div class="chips">${rv.map(w=>`<button class="wchip" data-keep data-w="${esc(w)}" lang="en">${sylHTML(w)}</button>`).join("")}</div><p class="stat" aria-live="polite"></p></div>`:react("nana","calm","","娜娜：「今天每一句都陪我念完了，謝謝你。」","glow")}
  <div class="row"><button class="main" data-a="again">再玩一次</button></div><p class="hint">試玩版的聲音是平淡的電腦語音，之後會換成有情緒的配音。</p>`);
  const st=d.querySelector(".stat");
  d.querySelectorAll(".wchip").forEach(c=>c.onclick=()=>sayWord(c.dataset.w,st,c,c));
