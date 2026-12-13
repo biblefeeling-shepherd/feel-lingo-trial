@@ -333,7 +333,11 @@ const add=html=>{const d=document.createElement("section");d.className="step";d.
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
  requestAnimationFrame(()=>{try{panel.scrollTo({top:Math.max(0,d.offsetTop-8),behavior:reduce?"auto":"smooth"})}catch(e){panel.scrollTop=Math.max(0,d.offsetTop-8)}});return d;};
 const lineHTML=(l,name)=>`<p class="who">${name} 對 ${l.to} 說</p><p class="en">${esc(l.en)}</p><p class="ja"${jaOn?"":" hidden"}>${esc(l.ja)}</p><p class="zh">${esc(l.zh)}</p>
-<ul class="tags"><li>心情：${l.mood}（${l.lv}/5）</li>${l.got?`<li>娜娜聽到的感受：${l.got}</li>`:""}<li>配音提示：${l.tone}</li></ul>`;
+<ul class="tags"><li>心情：${feel(l.mood,l.lv)}</li>${l.got?`<li>娜娜聽到的感受：${l.got}</li>`:""}<li>配音提示：${l.tone}</li></ul>`;
+/* 心情強度不給數字，改成一般人會說的話 */
+const FEEL={"緊張4":"很緊張","不安4":"很不安","慌張5":"慌到不行","更慌5":"慌到不行","放心3":"蠻放心的","鬆一口氣3":"鬆了一口氣","平靜一點2":"平靜了一點"};
+const DEG=["","一點點","有點","蠻","很","非常"];
+const feel=(m,lv)=>FEEL[m+lv]||(/[、，]/.test(m)||m.length>2?m:DEG[lv]+m);
 /* 心情題：一場只在關鍵回合猜一次 */
 const quiz=(title,q,who,next)=>{
  const d=add(`<h2>${title}</h2><div class="chips">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><div class="fb" aria-live="polite"></div><div class="row" hidden><button class="main" data-a="go">繼續</button></div>`);
@@ -529,11 +533,12 @@ const choose=(rd,next)=>{
 const shift=(rd,next)=>{
  setPic("after");cap.innerHTML=`<b>回合 ${r+1}・${esc(R[r].t)}</b>　${esc(rd.after)}`;
  const last=r===R.length-1;
- const d=add(`<h2>娜娜的心情變了</h2><div class="shift"><span>${rd.from[0]} ${rd.from[1]}</span>→<span>${rd.to[0]} ${rd.to[1]}</span></div><div class="row"><button class="main">${last?"看這一集的心情線":"下一回合"}</button></div>`);
+ const same=rd.from[0]===rd.to[0]&&rd.from[1]===rd.to[1],a=feel(...rd.from),z=feel(...rd.to);
+ const d=add(`<h2>${same?"娜娜的心情":"娜娜的心情變了"}</h2><div class="shift"><span>${a}</span>→<span>${same?"還是"+z:z}</span></div><div class="row"><button class="main">${last?"看這一集的心情線":"下一回合"}</button></div>`);
  const b=d.querySelector("button");b.onclick=()=>{b.disabled=true;next();};};
 const ending=()=>{r=R.length;drawDots();cap.innerHTML="<b>第一集完成</b>";
  const rv=[...review.values()];
- const d=add(`<h2>娜娜這一晚的心情</h2><ul class="end">${R.map((x,i)=>`<li>回合 ${i+1}：${x.from[0]} → ${x.to[0]}<span class="bar" style="width:${x.to[1]*14}px"></span></li>`).join("")}</ul><p class="zh">Mia 一開始是好意，卻講太多；換一種說法後，娜娜才放心。</p>
+ const d=add(`<h2>娜娜這一晚的心情</h2><ul class="end">${R.map((x,i)=>`<li>回合 ${i+1}：${feel(...x.from)} → ${(x.from[0]===x.to[0]&&x.from[1]===x.to[1]?"還是":"")+feel(...x.to)}<span class="bar" style="width:${x.to[1]*14}px"></span></li>`).join("")}</ul><p class="zh">Mia 一開始是好意，卻講太多；換一種說法後，娜娜才放心。</p>
  ${rv.length?`<div class="drill"><h3>要再練的字（點一下，一節一節慢慢聽）</h3><div class="chips">${rv.map(w=>`<button class="wchip" data-keep data-w="${esc(w)}" lang="en">${sylHTML(w)}</button>`).join("")}</div><p class="stat" aria-live="polite"></p></div>`:react("nana","calm","","娜娜：「今天每一句都陪我念完了，謝謝你。」","glow")}
  <div class="row"><button class="main" data-a="again">再玩一次</button></div><p class="hint">試玩版的聲音是平淡的電腦語音，之後會換成有情緒的配音。</p>`);
  const st=d.querySelector(".stat");
