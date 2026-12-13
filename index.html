@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feel Lingo 第一集試玩</title>
+<meta name="claude:search" content="A phone-friendly trial of a language-learning story app where each round shows a watercolor picture-book scene of two roommates the night before a job interview. The learner guesses how the speaker feels, listens to an English line, reads it aloud for a right-or-try-again check, guesses how the listener feels, and hears the reply. Soft night-time colors with a warm lamp glow, like an illustrated storybook or an emotion-based phrase trainer.">
+<style>
+:root{color-scheme:dark;--bg:#1c3a3b;--card:#24494a;--line:#3b6263;--ink:#f6eee2;--soft:#c9d7cf;--lamp:#f2b77a;--rose:#eaa39c;--ok:#9fd8a6;--no:#f2a58e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:700 22px/1.2 "Zen Maru Gothic","Noto Sans TC",sans-serif;margin:0}
+h1 small{display:block;font:500 14px/1.4 "Noto Sans TC",sans-serif;color:var(--soft)}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--lamp)}
+.dots i.done{background:#8fb7a6}
+figure{margin:12px -16px 0;position:relative}
+figure svg{display:block;width:100%;height:auto}
+figcaption{padding:10px 16px 0;color:var(--soft);font-size:15px}
+figcaption b{color:var(--lamp);font-weight:500}
+.step{background:var(--card);border-radius:16px;padding:16px;margin-top:14px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}}
+.step h2{font-size:17px;font-weight:700;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:transparent;min-height:44px;padding:8px 16px}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+button.main{background:var(--lamp);border-color:var(--lamp);color:#2a2116;font-weight:700}
+button.rec{background:var(--rose);border-color:var(--rose);color:#2b1a18;font-weight:700}
+button.pick-ok{background:#2f5e4a;border-color:var(--ok)}
+button.pick-no{border-color:var(--no);opacity:.7}
+button:disabled{cursor:default}
+.fb{margin:10px 0 0;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.who{font-size:14px;color:var(--soft);margin:0 0 4px}
+.en{font:700 21px/1.4 "Zen Maru Gothic",sans-serif;margin:0}
+.ja{font:500 16px/1.5 "Zen Maru Gothic",sans-serif;color:var(--soft);margin:6px 0 0}
+.zh{margin:6px 0 0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.tags li{font-size:13px;background:rgba(255,255,255,.07);border-radius:8px;padding:3px 9px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.heard{margin:10px 0 0;font-size:15px;color:var(--soft);min-height:1.6em}
+.heard mark{background:none;color:var(--no);text-decoration:underline}
+.opt{display:block;width:100%;text-align:start;border-radius:14px;padding:12px 14px;margin-top:8px}
+.opt .zh{font-size:14px}
+.shift{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:700}
+.shift span{background:rgba(255,255,255,.07);border-radius:10px;padding:4px 10px}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--lamp);vertical-align:middle;margin-inline-start:6px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.hint{font-size:14px;color:var(--soft)}
+#showJa[aria-pressed=true]{background:#2f5e4a;border-color:var(--ok)}
+.warn{background:rgba(242,165,142,.15);border:1px solid var(--no);border-radius:12px;padding:10px 12px;font-size:15px;margin:12px 0 0}
+.warn a{color:var(--lamp)}
+.stat{font-size:14px;color:var(--soft);margin:8px 0 0;min-height:1.4em}
+.end li{margin:6px 0}
+button.playing{background:var(--rose);border-color:var(--rose);color:#2b1a18}
+.big{display:flex;gap:14px;margin-top:14px}
+.big .ico{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:20px;min-height:84px;padding:12px}
+.big .ico span{font-size:16px}
+.kara span{transition:color .15s}
+.kara .lit{color:var(--lamp)}
+.kara .miss{color:var(--no);text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.kara span{transition:none}}
+.kb{margin-top:12px}
+.kb input{flex:1 1 220px;font:16px/1.4 "Zen Maru Gothic",sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+.kb input:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Feel Lingo 語感心聲<small>第一集・面試前一晚（試玩版）</small></h1>
+  <div class="dots" id="dots" aria-label="回合進度"></div>
+</header>
+<figure>
+  <div id="pic" role="img" aria-label="娜娜和 Mia 在客廳的插圖"></div>
+  <figcaption id="cap"></figcaption>
+</figure>
+<div class="row"><button id="showJa" aria-pressed="false">日文：關閉</button><span id="jaHint" class="hint"></span></div>
+<p id="sound" class="warn" hidden></p>
+<div id="steps"></div>
+<p class="note">試玩版的聲音是平淡的電腦語音，之後會換成有情緒的配音。跟讀只判斷念得對不對，不打分數。</p>
+</main>
+<script>
+{
+/* 台詞資料。每一句的 audio 是之後放「有情緒配音檔」的位置：填上檔案網址就會改播那個檔案。 */
+const R=[
+{t:"2026 年 9 月 15 日 晚上 9:35，小雨",
+ scene:"娜娜剛洗完澡，抱著寫滿自我介紹的筆記一直小聲練習。Mia 下班回來，手上拿著兩杯熱可可。",
+ q1:{a:"緊張",o:["興奮","緊張","無聊","生氣"],why:"她一直念筆記、晚餐也沒吃多少，是面試前的緊張。"},
+ nana:{en:"I keep practicing, but what if my mind goes blank tomorrow?",ja:"何回も練習してるけど、明日頭が真っ白になったらどうしよう。",zh:"我一直在練，可是明天腦袋一片空白怎麼辦？",mood:"緊張",lv:4,to:"Mia",tone:"聲音小小的，越講越快",audio:""},
+ q2:{a:"心疼",o:["好笑","不耐煩","心疼","生氣"],why:"Mia 看到好朋友這麼緊張，心裡捨不得。"},
+ mia:{en:"Hey, take a break. Here, drink this while it's warm.",ja:"ちょっと休憩しよ。はい、温かいうちに飲んで。",zh:"嘿，先休息一下。來，趁熱喝。",mood:"溫柔、想讓她放鬆",lv:3,to:"娜娜",got:"被照顧，但還是緊張",tone:"笑著，語氣放慢",audio:""},
+ from:["緊張",4],to:["緊張",4],after:"她接過熱可可，把筆記放到腿上，可是心還是懸著。"},
+{t:"晚上 9:45，小雨",
+ scene:"娜娜捧著熱可可，盯著腿上的筆記，想到明天的面試官。",
+ q1:{a:"不安",o:["開心","不安","興奮","生氣"],why:"她開始懷疑自己，不只是緊張，是對自己沒信心。"},
+ nana:{en:"What if the interviewer is really strict? Maybe I'm just not right for this job.",ja:"面接官がすごく厳しい人だったらどうしよう。私、この仕事に向いてないのかも。",zh:"如果面試官很兇怎麼辦？也許我根本不適合這份工作。",mood:"不安",lv:4,to:"Mia",tone:"越說越小聲",audio:""},
+ q2:{a:"擔心",o:["無聊","擔心","好笑","委屈"],why:"Mia 聽到娜娜看輕自己，開始擔心，很想馬上幫上忙。"},
+ mia:{en:"Okay, so look them in the eye, don't talk too fast, have a question ready, and don't forget to smile!",ja:"よし、じゃあ相手の目を見て、早口にならないで、質問も用意して、あと笑顔も忘れないでね！",zh:"好，那你要看著對方的眼睛、不要講太快、準備一個問題，還有別忘了笑！",mood:"擔心、急著幫忙",lv:4,to:"娜娜",got:"被一堆要注意的事壓住",tone:"一口氣講完，很熱心",audio:""},
+ from:["不安",4],to:["更慌",5],after:"Mia 是好意，可是一口氣給太多建議，娜娜又把筆記拿起來了。"},
+{t:"晚上 9:50，小雨",
+ scene:"娜娜緊抓著筆記，Mia 還想再說下去。",
+ q1:{a:"慌張",o:["平靜","開心","慌張","無聊"],why:"建議越多，她越覺得自己還沒準備好。"},
+ nana:{en:"Mia, you're making me even more nervous.",ja:"ミア、そう言われると余計緊張しちゃう。",zh:"Mia，你這樣講我更緊張了。",mood:"慌張",lv:5,to:"Mia",tone:"不是生氣，是快撐不住",audio:""},
+ q2:{a:"愧疚",o:["生氣","愧疚","開心","好笑"],why:"Mia 愣了一下，發現自己的好意變成壓力，有點愧疚。"},
+ choice:[
+  {en:"Don't be nervous. Just relax!",ja:"緊張しないで。リラックスすればいいよ！",zh:"不要緊張，放輕鬆就好！",why:"叫一個正在慌的人「別緊張」，等於說她的感受不對，通常沒什麼用。"},
+  {en:"Sorry, that was too much. Forget all that. I believe in you. You always understand how people feel.",ja:"ごめん、言いすぎた。今のは全部忘れて。ナナなら大丈夫って信じてる。人の気持ちがいつもわかるもんね。",zh:"對不起，我講太多了。剛剛那些都忘掉。我相信你。你一直都很懂別人的感受。",why:"先道歉、不再給建議，再說出相信她的理由，娜娜會覺得被接住。",story:true},
+  {en:"I was just trying to help! Fine, I'll stop talking.",ja:"手伝おうとしただけなのに！わかった、もう何も言わない。",zh:"我只是想幫你耶！好啦，我不講了。",why:"聽起來有點委屈和不耐煩，娜娜會覺得自己做錯事，更不安。"}],
+ mia:{en:"Sorry, that was too much. Forget all that. I believe in you. You always understand how people feel.",ja:"ごめん、言いすぎた。今のは全部忘れて。ナナなら大丈夫って信じてる。人の気持ちがいつもわかるもんね。",zh:"對不起，我講太多了。剛剛那些都忘掉。我相信你。你一直都很懂別人的感受。",mood:"愧疚，轉成溫柔",lv:3,to:"娜娜",got:"被相信",tone:"先停一拍，聲音放軟",audio:""},
+ from:["慌張",5],to:["鬆一口氣",3],after:"Mia 坐到她旁邊。娜娜把筆記放回茶几，終於吐了一口氣。"},
+{t:"晚上 10:00，雨變小",
+ scene:"筆記放在茶几上，兩個人並肩坐著喝熱可可，窗外的雨小了一點。",
+ q1:{a:"放心",o:["生氣","慌張","放心","無聊"],why:"她不是完全不緊張了，而是覺得有人陪著，安心多了。"},
+ nana:{en:"Thanks, Mia. I'm really glad you're here.",ja:"ありがとう、ミア。ミアがいてくれて本当によかった。",zh:"謝謝你，Mia。有你在真好。",mood:"放心",lv:3,to:"Mia",tone:"輕輕地，真心的",audio:""},
+ q2:{a:"感動",o:["委屈","感動","擔心","不耐煩"],why:"被好朋友這樣說，Mia 心裡暖暖的。"},
+ mia:{en:"Anytime. Now go to bed early. I'll make breakfast tomorrow.",ja:"いつでも。さあ、早く寝て。明日の朝ごはんは私が作るね。",zh:"隨時都在。好啦，早點睡。明天早餐我來做。",mood:"開心、溫暖",lv:4,to:"娜娜",got:"被照顧，安心",tone:"笑著，有點撒嬌",audio:""},
+ from:["放心",3],to:["平靜一點",2],after:"回房前，娜娜看了一眼門邊的面試套裝。雨聲變小了。"}
+];
+
+/* 每回合插圖：before = 對話開始時，after = Mia 回應後 */
+const S=[
+ {before:{rain:16,drip:true,mia:"stand",miaJacket:true,nana:{f:"nervous",h:"notes"},miaF:"happy",miaH:"two",table:[]},
+  after:{rain:16,drip:true,mia:"chair",miaJacket:false,nana:{f:"tense",h:"mug",lapNotes:true},miaF:"gentle",miaH:"mug",table:[]}},
+ {before:{rain:16,mia:"chair",nana:{f:"uneasy",h:"mug",lapNotes:true},miaF:"gentle",miaH:"mug",table:[]},
+  after:{rain:16,mia:"chair",nana:{f:"panic",h:"notes"},miaF:"eager",miaH:"point",table:["mug"]}},
+ {before:{rain:16,mia:"chair",nana:{f:"panic",h:"notes"},miaF:"startled",miaH:"lap",table:["mug","mug2"]},
+  after:{rain:14,mia:"sofa",nana:{f:"relieved",h:"lap"},miaF:"sorry",miaH:"lap",table:["mug","mug2","notes"]}},
+ {before:{rain:10,mia:"sofa",nana:{f:"soft",h:"mug"},miaF:"moved",miaH:"mug",table:["notes"]},
+  after:{rain:5,mia:"sofa",nana:{f:"calm",h:"lap",look:true},miaF:"bigsmile",miaH:"lap",table:["notes","mug","mug2"]}}
+];
+
+const SK="#f6d6c2",NANA_TOP="#a9cbe6",NANA_HAIR="#4a3226",MIA_HAIR="#a5573b",SHIRT="#f4efe6",PANTS="#4b505d",JACKET="#5a6070";
+
+const face=(x,y,k)=>{
+ const F={nervous:["worry","dot","wavy",0,0],tense:["worry","dot","flat",0,0],uneasy:["worry","down","flat",0,0],panic:["worry2","wide","o",0,1],
+  relieved:["relax","closed","smile",1,0],soft:["relax","dot","smile",1,0],calm:["relax","closed","smile",1,0],
+  happy:["relax","arc","smile",1,0],gentle:["relax","dot","smile",0,0],eager:["up","wide","talk",0,0],startled:["up","wide","flat",0,0],
+  sorry:["worry","down","smallsmile",0,0],moved:["worry","arc","smile",1,0],bigsmile:["relax","arc","big",1,0]}[k];
+ const [b,e,m,bl,sw]=F;let s="";
+ const br={worry:[[-12,-8,-4,-11],[12,-8,4,-11]],worry2:[[-12,-7,-4,-12],[12,-7,4,-12]],relax:[[-12,-9,-4,-10],[12,-9,4,-10]],up:[[-12,-12,-4,-13],[12,-12,4,-13]]}[b];
+ for(const [a,c,d,g] of br)s+=`<path d="M${x+a} ${y+c} L${x+d} ${y+g}" stroke="#4a3226" stroke-width="1.8" stroke-linecap="round" fill="none"/>`;
+ for(const dx of [-7,7]){const ex=x+dx,ey=y+1;
+  if(e==="dot")s+=`<ellipse cx="${ex}" cy="${ey}" rx="2" ry="2.6" fill="#3a2a22"/>`;
+  if(e==="wide")s+=`<circle cx="${ex}" cy="${ey}" r="3.3" fill="#3a2a22"/><circle cx="${ex+1}" cy="${ey-1}" r="1" fill="#fff"/>`;
+  if(e==="closed"||e==="down")s+=`<path d="M${ex-3.5} ${ey} Q${ex} ${ey+2.8} ${ex+3.5} ${ey}" stroke="#3a2a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  if(e==="arc")s+=`<path d="M${ex-3.5} ${ey+1} Q${ex} ${ey-3} ${ex+3.5} ${ey+1}" stroke="#3a2a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;}
+ const my=y+11;
+ const M={wavy:`<path d="M${x-5} ${my} q2.5 -2 5 0 q2.5 2 5 0" stroke="#8a4a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  flat:`<path d="M${x-4} ${my+1} Q${x} ${my-1} ${x+4} ${my+1}" stroke="#8a4a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  o:`<ellipse cx="${x}" cy="${my+1}" rx="2.6" ry="3.4" fill="#8a4a3c"/>`,
+  talk:`<ellipse cx="${x}" cy="${my}" rx="4" ry="3" fill="#8a4a3c"/>`,
+  smile:`<path d="M${x-5} ${my-1} Q${x} ${my+4} ${x+5} ${my-1}" stroke="#8a4a3c" stroke-width="1.7" fill="none" stroke-linecap="round"/>`,
+  smallsmile:`<path d="M${x-3.5} ${my} Q${x} ${my+2.2} ${x+3.5} ${my}" stroke="#8a4a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  big:`<path d="M${x-6.5} ${my-2} Q${x} ${my+8} ${x+6.5} ${my-2} Z" fill="#8a4a3c"/>`}[m];
+ s+=M;
+ if(bl)s+=`<ellipse cx="${x-12}" cy="${y+7}" rx="4" ry="2.4" fill="#ef9b95" opacity=".55"/><ellipse cx="${x+12}" cy="${y+7}" rx="4" ry="2.4" fill="#ef9b95" opacity=".55"/>`;
+ if(sw)s+=`<path d="M${x+22} ${y-12} q-4 7 0 9 q4 -2 0 -9z" fill="#bfe1f2"/>`;
+ return s;};
+
+const mug=(x,y)=>`<g><path d="M${x-6} ${y-7} h12 v10 q0 4 -4 4 h-4 q-4 0 -4 -4z" fill="#e9dccb"/><path d="M${x+6} ${y-4} q5 0 5 3.5 q0 3.5 -5 3.5" stroke="#e9dccb" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y-7}" rx="6" ry="1.8" fill="#7a4a32"/><path d="M${x-2} ${y-11} q-3 -4 0 -8 M${x+2} ${y-12} q3 -4 0 -8" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" fill="none"/></g>`;
+const notes=(x,y,r=0)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-11}" y="${y-14}" width="22" height="28" rx="2" fill="#fffaf0"/><path d="M${x-7} ${y-8}h14M${x-7} ${y-3}h14M${x-7} ${y+2}h10M${x-7} ${y+7}h12" stroke="#9db0c4" stroke-width="1.3"/></g>`;
+
+const person=(o)=>{
+ const {x,y,who,stand,f,h,jacket,lapNotes,look}=o;const top=who==="nana"?NANA_TOP:SHIRT,pants=who==="nana"?NANA_TOP:PANTS;let s="";
+ const hairBack=who==="nana"?`<path d="M${x-23} ${y-2} Q${x-27} ${y+30} ${x-17} ${y+36} L${x+17} ${y+36} Q${x+27} ${y+30} ${x+23} ${y-2} Z" fill="${NANA_HAIR}"/>`:`<path d="M${x-23} ${y-2} Q${x-25} ${y+18} ${x-16} ${y+21} L${x+16} ${y+21} Q${x+25} ${y+18} ${x+23} ${y-2} Z" fill="${MIA_HAIR}"/>`;
+ s+=hairBack;
+ if(stand){s+=`<rect x="${x-17}" y="${y+66}" width="13" height="82" rx="6" fill="${pants}"/><rect x="${x+4}" y="${y+66}" width="13" height="82" rx="6" fill="${pants}"/><ellipse cx="${x-11}" cy="${y+149}" rx="9" ry="4" fill="#3b3a3a"/><ellipse cx="${x+11}" cy="${y+149}" rx="9" ry="4" fill="#3b3a3a"/>`;
+  s+=`<path d="M${x-19} ${y+24} Q${x} ${y+18} ${x+19} ${y+24} L${x+21} ${y+72} Q${x} ${y+76} ${x-21} ${y+72} Z" fill="${top}"/>`;}
+ else{s+=`<rect x="${x-18}" y="${y+64}" width="12" height="36" rx="6" fill="${pants}"/><rect x="${x+6}" y="${y+64}" width="12" height="36" rx="6" fill="${pants}"/>`;
+  s+=who==="nana"?`<ellipse cx="${x-12}" cy="${y+101}" rx="8" ry="3.5" fill="#f3e9e1"/><ellipse cx="${x+12}" cy="${y+101}" rx="8" ry="3.5" fill="#f3e9e1"/>`:`<ellipse cx="${x-12}" cy="${y+101}" rx="8" ry="3.5" fill="#3b3a3a"/><ellipse cx="${x+12}" cy="${y+101}" rx="8" ry="3.5" fill="#3b3a3a"/>`;
+  s+=`<rect x="${x-23}" y="${y+54}" width="46" height="16" rx="8" fill="${pants}"/>`;
+  s+=`<path d="M${x-19} ${y+24} Q${x} ${y+18} ${x+19} ${y+24} L${x+21} ${y+60} Q${x} ${y+64} ${x-21} ${y+60} Z" fill="${top}"/>`;}
+ if(who==="mia"){s+=`<path d="M${x-6} ${y+21} l6 8 l6 -8" stroke="#d8d0c2" stroke-width="2" fill="none"/>`;
+  if(jacket){const j1=y+(stand?74:62),j2=y+(stand?72:60);s+=`<path d="M${x-20} ${y+24} Q${x-12} ${y+20} ${x-6} ${y+22} L${x-6} ${j1} L${x-22} ${j2} Z" fill="${JACKET}"/><path d="M${x+20} ${y+24} Q${x+12} ${y+20} ${x+6} ${y+22} L${x+6} ${j1} L${x+22} ${j2} Z" fill="${JACKET}"/>`;}}
+ if(who==="nana")s+=`<path d="M${x-23} ${y+27} Q${x} ${y+38} ${x+23} ${y+27}" stroke="#fbf6ef" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+ if(lapNotes)s+=notes(x,y+58,-8).replace('height="28"','height="16"');
+ const sl=[x-18,y+30],sr=[x+18,y+30];
+ const arm=who==="mia"&&jacket?JACKET:top;
+ const H={notes:[[x-10,y+46],[x+10,y+46]],mug:[[x-6,y+50],[x+6,y+50]],two:[[x-17,y+48],[x+17,y+48]],lap:[[x-8,y+58],[x+8,y+58]],point:[[x-8,y+58],[x+25,y+16]]}[h];
+ for(const [[ax,ay],[hx,hy]] of [[sl,H[0]],[sr,H[1]]]){const mx=(ax+hx)/2+(hx<ax?-6:6)*(h==="lap"?1:.4),my=(ay+hy)/2+6;
+  s+=`<path d="M${ax} ${ay} Q${mx} ${my} ${hx} ${hy}" stroke="${arm}" stroke-width="9" stroke-linecap="round" fill="none"/>`;}
+ if(h==="notes")s+=notes(x,y+42,who==="nana"&&f==="panic"?-4:0);
+ if(h==="mug")s+=mug(x,y+46);
+ if(h==="two")s+=mug(x-17,y+44)+mug(x+17,y+44);
+ for(const [hx,hy] of H)s+=`<circle cx="${hx}" cy="${hy}" r="4.6" fill="${SK}"/>`;
+ if(h==="point")s+=`<path d="M${x+25} ${y+12} v-7" stroke="${SK}" stroke-width="3" stroke-linecap="round"/>`;
+ s+=`<rect x="${x-5}" y="${y+16}" width="10" height="9" fill="${SK}"/><circle cx="${x}" cy="${y}" r="21" fill="${SK}"/>`;
+ const hx=look?3:0;
+ s+=who==="nana"?`<path d="M${x-22} ${y+2} Q${x-21} ${y-25} ${x} ${y-24} Q${x+21} ${y-25} ${x+22} ${y+2} Q${x+13} ${y-11} ${x+3} ${y-9} Q${x-9} ${y-14} ${x-22} ${y+2} Z" fill="${NANA_HAIR}"/><path d="M${x-8} ${y-20} q-6 8 -10 14 M${x+9} ${y-20} q5 7 9 12" stroke="#6b4c3c" stroke-width="1.4" fill="none"/>`
+  :`<path d="M${x-22} ${y+1} Q${x-19} ${y-26} ${x+4} ${y-24} Q${x+23} ${y-21} ${x+22} ${y+3} Q${x+9} ${y-13} ${x-5} ${y-8} Q${x-14} ${y-4} ${x-22} ${y+1} Z" fill="${MIA_HAIR}"/>`;
+ s+=face(x+hx,y,f);
+ return s;};
+
+const scene=(st)=>{
+ const rainN=st.rain;let rain="";
+ for(let i=0;i<rainN;i++){const rx=26+((i*37)%60),ry=50+((i*53)%95);rain+=`<path d="M${rx} ${ry} l-4 11" stroke="#b9d6ea" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>`;}
+ let tbl="";const tp={mug:[178,214],mug2:[228,214],notes:[205,212]};
+ for(const k of st.table){const [tx,ty]=tp[k];tbl+=k==="notes"?`<g transform="translate(0,0)"><rect x="${tx-14}" y="${ty-5}" width="28" height="10" rx="2" fill="#fffaf0" transform="rotate(-6 ${tx} ${ty})"/></g>`:mug(tx,ty);}
+ const miaPos={stand:[300,86,true],chair:[338,118,false],sofa:[240,118,false]}[st.mia];
+ const nana=person({x:172,y:118,who:"nana",stand:false,...st.nana});
+ const mia=person({x:miaPos[0],y:miaPos[1],who:"mia",stand:miaPos[2],f:st.miaF,h:st.miaH,jacket:st.miaJacket});
+ const jacketOnChair=!st.miaJacket?`<path d="M318 120 q20 -6 40 0 l4 34 q-24 6 -48 0z" fill="${JACKET}" opacity=".95"/>`:"";
+ return `<svg viewBox="8 26 468 234" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .09 0"/></filter>
+<radialGradient id="glow" cx="104" cy="78" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd59a" stop-opacity=".55"/><stop offset=".45" stop-color="#f2b77a" stop-opacity=".18"/><stop offset="1" stop-color="#1c3a3b" stop-opacity="0"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6b63"/><stop offset="1" stop-color="#6d8577"/></linearGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22364d"/><stop offset="1" stop-color="#3b5770"/></linearGradient>
+</defs>
+<g filter="url(#wc)">
+<rect width="480" height="230" fill="url(#wall)"/>
+<rect y="222" width="480" height="48" fill="#8a6a52"/><path d="M0 238h480M0 254h480" stroke="#7a5c47" stroke-width="1.5"/>
+<rect x="16" y="38" width="80" height="118" rx="4" fill="#e7dccb"/><rect x="22" y="44" width="68" height="106" fill="url(#night)"/>
+<circle cx="76" cy="66" r="14" fill="#ffe3a8" opacity=".35"/><circle cx="76" cy="66" r="4" fill="#ffe9bd"/>
+<path d="M56 44v106M22 97h68" stroke="#e7dccb" stroke-width="3"/>
+<path d="M14 36 q10 60 2 124" stroke="#c98f8a" stroke-width="10" fill="none" opacity=".8"/>
+<rect x="400" y="30" width="74" height="196" rx="3" fill="#a98466"/><circle cx="408" cy="132" r="3" fill="#e2c48e"/>
+<path d="M437 52 v8" stroke="#3b3a3a" stroke-width="2"/><path d="M421 62 q16 -6 32 0 l4 70 q-20 6 -40 0z" fill="#3f4656"/><path d="M432 62 l5 16 l5 -16" fill="#f4efe6"/>
+<path d="M410 214 l8 -46 q2 -6 6 0 l-4 46" fill="#7c9cb6"/>${st.drip?'<path d="M414 218 q-2 4 0 5 q2 -1 0 -5z M424 221 q-2 4 0 5 q2 -1 0 -5z" fill="#bfe1f2"/>':''}
+<path d="M104 92 v130" stroke="#5a4a3a" stroke-width="3"/><ellipse cx="104" cy="222" rx="14" ry="3" fill="#5a4a3a"/><path d="M88 92 l6 -28 h20 l6 28z" fill="#f6d8a4"/>
+<rect x="300" y="132" width="78" height="62" rx="16" fill="#9db59a"/><rect x="296" y="160" width="86" height="44" rx="12" fill="#8faa8c"/><rect x="300" y="200" width="6" height="22" fill="#5a4a3a"/><rect x="372" y="200" width="6" height="22" fill="#5a4a3a"/>
+${jacketOnChair}
+<rect x="122" y="124" width="170" height="56" rx="18" fill="#c98f8a"/><rect x="114" y="168" width="186" height="40" rx="14" fill="#bd8079"/><rect x="112" y="150" width="22" height="56" rx="10" fill="#b37670"/><rect x="282" y="150" width="22" height="56" rx="10" fill="#b37670"/>
+<rect x="124" y="204" width="6" height="18" fill="#5a4a3a"/><rect x="286" y="204" width="6" height="18" fill="#5a4a3a"/>
+</g>
+${rain}
+${nana}
+${mia}
+<g filter="url(#wc)"><rect x="150" y="214" width="112" height="10" rx="4" fill="#a98466"/><rect x="158" y="224" width="5" height="24" fill="#7a5c47"/><rect x="250" y="224" width="5" height="24" fill="#7a5c47"/></g>
+${tbl}
+<rect width="480" height="270" fill="url(#glow)"/>
+<rect width="480" height="270" filter="url(#grain)"/>
+</svg>`;};
+
+/* 跟讀比對：寬鬆，看字詞有沒有大致念到 */
+const CONTR={"i'm":"i am","you're":"you are","don't":"do not","it's":"it is","i'll":"i will","i've":"i have","that's":"that is","what's":"what is","let's":"let us","can't":"can not","cannot":"can not","won't":"will not","okay":"ok"};
+const words=s=>s.toLowerCase().replace(/[’‘]/g,"'").split(/\s+/).map(w=>w.replace(/^[^a-z']+|[^a-z']+$/g,"")).filter(Boolean).flatMap(w=>(CONTR[w]||w).split(" "));
+const check=(target,said)=>{const a=words(target),b=words(said);const n=a.length,m=b.length;const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++;}
+ return {ok:n?L[0][0]/n>=.7:false,hit};};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const steps=$("steps"),pic=$("pic"),cap=$("cap"),dots=$("dots"),jaBox=$("showJa"),jaHint=$("jaHint"),soundBox=$("sound");
+let jaOn=false;
+const cuse=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+let r=0,tts=null,dict=null,dictState="wait";
+const dictWatch=[];const dictSet=st=>{dictState=st;dictWatch.forEach(f=>f());};
+cuse("tts").then(t=>{tts=t;try{t&&t.onState(({state})=>{if(state==="speaking")ttsStarted=true;})}catch(e){}}).catch(()=>{});
+cuse("dictation").then(d=>{dict=d;dictSet(d?"ok":"none")}).catch(()=>dictSet("none"));
+setTimeout(()=>{if(dictState==="wait")dictSet("slow")},10000);
+
+let player=null,ttsStarted=false,token=0;
+const noSound=(st,why)=>{st.textContent=`沒有放出聲音（${why}）。請確認手機媒體音量有開；正在通話時，聲音可能被通話佔住。台詞文字照樣可以看，也可以先往下練。`;};
+let voices=[];const loadVoices=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}
+/* 播放：同一時間只會有一個聲音；播放中再按一次就停止 */
+let curBtn=null;
+const setBtn=(b,on)=>{if(!b)return;const lbl=b.querySelector("span")||b;if(!b.dataset.lbl)b.dataset.lbl=lbl.textContent;lbl.textContent=on?"停止":b.dataset.lbl;b.classList.toggle("playing",on);b.setAttribute("aria-pressed",on);};
+const stopAll=()=>{token++;
+ if(player){try{player.pause()}catch(e){}player=null;}
+ try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+ try{if(tts)tts.stop();}catch(e){}
+ setBtn(curBtn,false);curBtn=null;};
+const speak=(line,who,slow,st,btn)=>{
+ const same=curBtn===btn;stopAll();if(same&&btn){st.textContent="";return;}
+ const my=token;curBtn=btn;setBtn(btn,true);st.textContent="播放中……";
+ const ok=()=>{if(my!==token)return;st.textContent="";setBtn(btn,false);curBtn=null;};
+ const fail=why=>{if(my!==token)return;setBtn(btn,false);curBtn=null;noSound(st,why);};
+ if(line.audio){player=new Audio(line.audio);player.onended=ok;player.play().catch(()=>fail("音檔放不出來"));return;}
+ const viaBrowser=()=>{
+  if(my!==token)return;
+  if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){fail("這個瀏覽器沒有語音功能");return;}
+  let began=false;
+  try{speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(line.en);u.lang="en-US";u.rate=slow?.7:.95;u.pitch=who==="nana"?1.15:1;
+   loadVoices();const v=voices.find(x=>/^en[-_]US/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+   u.onstart=()=>{began=true};u.onend=ok;u.onerror=()=>{if(!began)fail("語音被擋下來");else ok();};
+   speechSynthesis.speak(u);
+   setTimeout(()=>{if(!began&&my===token&&!speechSynthesis.speaking)fail("沒有開始播放");},3500);
+  }catch(e){fail("語音功能出錯");}};
+ if(tts){tts.speak(line.en,{voice:who==="nana"?"airy":"rounded",language:"en",rate:slow?.75:1}).then(ok).catch(e=>{if(my!==token)return;const c=e&&e.code;if(c==="viewer_stopped")ok();else viaBrowser();});return;}
+ viaBrowser();};
+const drawDots=()=>{dots.innerHTML=R.map((_,i)=>`<i class="${i<r?"done":i===r?"on":""}"></i>`).join("")};
+const setPic=(phase)=>{pic.innerHTML=scene(S[r][phase]);};
+const add=html=>{const d=document.createElement("section");d.className="step";d.innerHTML=html;steps.appendChild(d);d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});return d;};
+const lineHTML=(l,name)=>`<p class="who">${name} 對 ${l.to} 說</p><p class="en">${esc(l.en)}</p><p class="ja"${jaOn?"":" hidden"}>${esc(l.ja)}</p><p class="zh">${esc(l.zh)}</p>
+<ul class="tags"><li>心情：${l.mood}</li><li>強度：${l.lv} / 5</li>${l.got?`<li>娜娜聽到的感受：${l.got}</li>`:""}<li>配音提示：${l.tone}</li></ul>`;
+
+const quiz=(title,q,who,next)=>{
+ const d=add(`<h2>${title}</h2><div class="chips">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><p class="fb" aria-live="polite"></p>`);
+ const fb=d.querySelector(".fb");
+ d.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.o===q.a){b.classList.add("pick-ok");d.querySelectorAll("button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="✓ "+q.why;next();}
+  else{b.classList.add("pick-no");b.disabled=true;fb.className="fb no";fb.textContent="再想想看，注意"+(who==="nana"?"娜娜":"Mia")+"現在的處境。";}
+ });};
+
+const ICON_SPK='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const ICON_MIC='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const readAlong=(line,next)=>{
+ const d=add(`<h2>聽娜娜說，然後跟著念一遍</h2>${lineHTML(line,"娜娜")}
+ <div class="big"><button class="ico main" data-a="play">${ICON_SPK}<span>娜娜念</span></button><button class="ico rec" data-a="rec">${ICON_MIC}<span>我來念</span></button></div>
+ <div class="row"><button data-a="slow">娜娜慢慢念</button></div>
+ <p class="stat" aria-live="polite"></p><p class="heard" aria-live="polite"></p>
+ <div class="kb" hidden><p class="hint">備用方法：點下面的框，按手機鍵盤上的麥克風，用英文念，念完按「檢查」。</p>
+ <div class="row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" enterkeyhint="done" placeholder="念出來的字會出現在這裡" aria-label="念出來的英文"><button class="rec" data-a="chk">檢查</button></div></div>
+ <div class="row"><button data-a="self">沒辦法念，我自己念過了</button><button data-a="skip">先跳過</button></div>`);
+ const heard=d.querySelector(".heard"),rec=d.querySelector('[data-a="rec"]'),recLbl=rec.querySelector("span"),st=d.querySelector(".stat"),kb=d.querySelector(".kb"),inp=kb.querySelector("input");
+ const pb=d.querySelector('[data-a="play"]'),sb=d.querySelector('[data-a="slow"]');
+ pb.onclick=()=>speak(line,"nana",false,st,pb);sb.onclick=()=>speak(line,"nana",true,st,sb);
+ /* 卡拉 OK 字幕：念到的字會亮起來 */
+ const toks=line.en.split(/\s+/),en=d.querySelector(".en");
+ en.innerHTML=toks.map(t=>`<span>${esc(t)}</span>`).join(" ");en.classList.add("kara");
+ const spans=[...en.querySelectorAll("span")];
+ const light=(said,final)=>{const res=check(line.en,said||"");let k=0;
+  toks.forEach((t,i)=>{const n=words(t).length;const hit=n?res.hit.slice(k,k+n).every(Boolean):true;k+=n;
+   spans[i].classList.toggle("lit",hit&&!!said);spans[i].classList.toggle("miss",!!final&&!hit);});
+  return res;};
+ let done=false;const finish=()=>{if(done)return;done=true;d.querySelectorAll('[data-a="self"],[data-a="skip"]').forEach(b=>b.hidden=true);next();};
+ d.querySelector('[data-a="skip"]').onclick=()=>{heard.textContent="跳過了，之後可以再回來練。";finish();};
+ d.querySelector('[data-a="self"]').onclick=()=>{heard.textContent="好，繼續往下。";finish();};
+ const judge=said=>{said=said.trim();
+  if(!said){heard.textContent="沒有聽到聲音，再按「我來念」試一次。";return;}
+  if(/[぀-ヿ㐀-鿿]/.test(said)&&!/[a-z]{3}/i.test(said)){heard.textContent="聽成中文或日文了，請用英文再念一次。";return;}
+  const res=light(said,true);
+  if(res.ok){heard.innerHTML=`<span class="fb ok">✓ 念對了</span>　聽到：${esc(said)}`;finish();}
+  else heard.innerHTML=`<span class="fb no">差有點多，再試一次</span><br>上面標紅色底線的字沒聽清楚。<br>聽到：${esc(said)}`;};
+ kb.querySelector('[data-a="chk"]').onclick=()=>judge(inp.value);
+ inp.oninput=()=>light(inp.value,false);
+ inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();judge(inp.value);}};
+ const blocked=why=>{listening=false;recLbl.textContent="我來念";kb.hidden=false;
+  heard.textContent=`這一頁拿不到麥克風（${why}）。可以先用下面的備用方法，或按「沒辦法念」繼續。`;};
+ let text="",live="",listening=false,sr=null;
+ const show=()=>{const t=(text+" "+live).trim();heard.textContent="聽到："+t;light(t,false);};
+ const end=()=>{if(!listening)return;listening=false;recLbl.textContent="再念一次";judge(text+" "+live);};
+ let wired=false;
+ const wireDict=()=>{if(wired||!dict)return;wired=true;
+  dict.onPartial(({text:t})=>{if(listening&&!sr){live=t;show();}});
+  dict.onFinal(({text:t})=>{if(listening&&!sr){text+=" "+t;live="";show();}});
+  dict.onState(({state})=>{if(state==="idle"&&listening&&!sr)end();});};
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ rec.onclick=()=>{
+  if(listening){ if(sr){try{sr.stop()}catch(e){end();}} else if(dict){rec.disabled=true;dict.stop().catch(()=>{}).finally(()=>{rec.disabled=false;end();});} return;}
+  stopAll();text="";live="";light("",false);heard.textContent="";
+  if(dictState==="ok"&&dict){wireDict();sr=null;listening=true;recLbl.textContent="念完按這裡";st.textContent="請開始念……";
+   dict.start().then(()=>{st.textContent="";}).catch(e=>{const c=e&&(e.code||e);st.textContent="";blocked(c==="not_granted"?"沒有允許麥克風":"麥克風沒有啟動，正在通話時可能被佔住");});return;}
+  if(!SR){blocked(dictState==="wait"?"語音辨識還在準備，等幾秒再按一次":"這個瀏覽器的這個畫面不提供語音辨識");return;}
+  try{sr=new SR();}catch(e){blocked("語音辨識無法啟動");return;}
+  sr.lang="en-US";sr.interimResults=true;sr.continuous=false;sr.maxAlternatives=1;
+  let gotErr=false;
+  sr.onresult=ev=>{let f="",l="";for(let i=0;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)f+=" "+t;else l+=" "+t;}text=f;live=l;show();};
+  sr.onerror=ev=>{gotErr=true;const c=ev.error;st.textContent="";
+   if(c==="not-allowed"||c==="service-not-allowed")blocked("網頁在 claude.ai 的保護框裡，麥克風被擋下來");
+   else if(c==="audio-capture")blocked("找不到麥克風，或正在通話被佔住");
+   else if(c==="no-speech"){listening=false;recLbl.textContent="我來念";heard.textContent="沒有聽到聲音，再按「我來念」試一次。";}
+   else blocked("語音辨識出錯："+c);};
+  sr.onend=()=>{st.textContent="";if(!gotErr)end();sr=null;};
+  listening=true;recLbl.textContent="念完按這裡";st.textContent="請開始念……";
+  try{sr.start();}catch(e){blocked("語音辨識無法啟動");}
+ };
+};
+const miaReply=(line,next)=>{
+ const d=add(`<h2>聽 Mia 的回應（這一步只聽）</h2>${lineHTML(line,"Mia")}<div class="row"><button class="main" data-a="play">聽一次</button><button data-a="slow">慢一點</button><button data-a="go">看娜娜的心情</button></div><p class="stat" aria-live="polite"></p>`);
+ const st=d.querySelector(".stat");
+ const pb=d.querySelector('[data-a="play"]'),sb=d.querySelector('[data-a="slow"]');
+ pb.onclick=()=>speak(line,"mia",false,st,pb);sb.onclick=()=>speak(line,"mia",true,st,sb);
+ const go=d.querySelector('[data-a="go"]');go.onclick=()=>{go.disabled=true;next();};};
+
+const choose=(rd,next)=>{
+ const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px">${esc(c.en)}</span><span class="ja" style="display:block"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh" style="display:block">${esc(c.zh)}</span></button>`).join("")}<p class="fb" aria-live="polite"></p>`);
+ const fb=d.querySelector(".fb");let ended=false;
+ d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(ended)return;const c=rd.choice[+b.dataset.i];
+  if(c.story){b.classList.add("pick-ok");fb.className="fb ok";fb.textContent="✓ 故事裡的 Mia 就是這樣說的。"+c.why;}
+  else{b.classList.add("pick-no");fb.className="fb no";fb.textContent=c.why+" 故事裡的 Mia 換了一種說法。";}
+  ended=true;d.querySelectorAll(".opt").forEach(x=>x.disabled=true);next();});};
+
+const shift=(rd,next)=>{
+ setPic("after");cap.innerHTML=`<b>${esc(R[r].t)}</b>　${esc(rd.after)}`;
+ const last=r===R.length-1;
+ const d=add(`<h2>娜娜的心情變了</h2><div class="shift"><span>${rd.from[0]} ${rd.from[1]}</span>→<span>${rd.to[0]} ${rd.to[1]}</span></div><p class="zh">${esc(rd.after)}</p><div class="row"><button class="main">${last?"看這一集的心情線":"下一回合"}</button></div>`);
+ const b=d.querySelector("button");b.onclick=()=>{b.disabled=true;next();};};
+
+const ending=()=>{r=R.length;drawDots();
+ const d=add(`<h2>第一集完成</h2><p>娜娜這一晚的心情：</p><ul class="end">${R.map((x,i)=>`<li>回合 ${i+1}：${x.from[0]} → ${x.to[0]}<span class="bar" style="width:${x.to[1]*14}px"></span></li>`).join("")}</ul><p class="zh">Mia 一開始是好意，卻講太多；換一種說法後，娜娜才放心。</p><div class="row"><button class="main">從頭再玩一次</button></div>`);
+ d.querySelector("button").onclick=()=>{r=0;start();scrollTo({top:0});};};
+
+const round=()=>{
+ const rd=R[r];drawDots();setPic("before");cap.innerHTML=`<b>回合 ${r+1}・${esc(rd.t)}</b>　${esc(rd.scene)}`;
+ quiz("娜娜現在是什麼心情？",rd.q1,"nana",()=>
+  readAlong(rd.nana,()=>
+   quiz("Mia 聽到這句話，心裡是什麼感受？",rd.q2,"mia",()=>{
+    const afterMia=()=>miaReply(rd.mia,()=>shift(rd,()=>{r++;if(r<R.length){steps.innerHTML="";round();scrollTo({top:0,behavior:"smooth"});}else ending();}));
+    if(rd.choice)choose(rd,afterMia);else afterMia();})));
+};
+const start=()=>{steps.innerHTML="";round();};
+jaBox.onclick=()=>{jaOn=!jaOn;jaBox.setAttribute("aria-pressed",jaOn);jaBox.textContent=jaOn?"日文：開啟":"日文：關閉";
+ const all=document.querySelectorAll(".ja");all.forEach(e=>e.hidden=!jaOn);
+ jaHint.textContent=jaOn&&!all.length?"台詞出現時，日文會顯示在英文下面。":"";};
+start();
+}
+</script>
+</body>
+</html>
