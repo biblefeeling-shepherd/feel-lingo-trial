@@ -2,88 +2,100 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Feel Lingo 第一集試玩</title>
-<meta name="claude:search" content="A phone-friendly trial of a language-learning story app where each round shows a watercolor picture-book scene of two roommates the night before a job interview. The learner guesses how the speaker feels, listens to an English line, reads it aloud for a right-or-try-again check, guesses how the listener feels, and hears the reply. Soft night-time colors with a warm lamp glow, like an illustrated storybook or an emotion-based phrase trainer.">
+<meta name="claude:search" content="A phone-friendly picture-book trial of a language-learning story app: a full-screen watercolor scene of two roommates the night before a job interview stays in view while the English line, translations and big listen and read-aloud buttons sit on a soft translucent panel over the picture. After reading a sentence aloud, missed words are picked out as chips to hear and practise one by one, then the whole sentence can be tried again or skipped. Warm lamp-lit night colors, like an illustrated storybook or a Duolingo-style speaking drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1c3a3b;--card:#24494a;--line:#3b6263;--ink:#f6eee2;--soft:#c9d7cf;--lamp:#f2b77a;--rose:#eaa39c;--ok:#9fd8a6;--no:#f2a58e}
+:root{color-scheme:dark;--bg:#1c3a3b;--line:rgba(246,238,226,.28);--ink:#f6eee2;--soft:#d3dfd8;--lamp:#f2b77a;--rose:#eaa39c;--ok:#9fd8a6;--no:#f2a58e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:14px 16px 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font:700 22px/1.2 "Zen Maru Gothic","Noto Sans TC",sans-serif;margin:0}
-h1 small{display:block;font:500 14px/1.4 "Noto Sans TC",sans-serif;color:var(--soft)}
-.dots{display:flex;gap:6px}
-.dots i{width:28px;height:8px;border-radius:4px;background:var(--line)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif}
+#stage{position:fixed;inset:0;overflow:hidden}
+#pic,#pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pic::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#hdr{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(rgba(20,38,40,.85),rgba(20,38,40,.55));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#hdr h1{font:700 16px/1.2 "Zen Maru Gothic","Noto Sans TC",sans-serif;margin:0;flex:1}
+#hdr h1 small{display:block;font:500 12px/1.3 "Noto Sans TC",sans-serif;color:var(--soft)}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:7px;border-radius:4px;background:var(--line)}
 .dots i.on{background:var(--lamp)}
 .dots i.done{background:#8fb7a6}
-figure{margin:12px -16px 0;position:relative}
-figure svg{display:block;width:100%;height:auto}
-figcaption{padding:10px 16px 0;color:var(--soft);font-size:15px}
-figcaption b{color:var(--lamp);font-weight:500}
-.step{background:var(--card);border-radius:16px;padding:16px;margin-top:14px;animation:in .35s ease}
+#panel{position:absolute;left:10px;right:10px;bottom:10px;top:55%;overflow-y:auto;overscroll-behavior:contain;background:rgba(20,40,42,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(246,238,226,.12);border-radius:20px;padding:12px 16px 16px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#cap{margin:0;font-size:14px;color:var(--soft)}
+#cap b{color:var(--lamp);font-weight:500}
+.step{padding-top:12px;margin-top:12px;border-top:1px solid rgba(246,238,226,.14);animation:in .35s ease}
+.step:first-child{border-top:0;margin-top:4px;padding-top:4px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.step{animation:none}}
-.step h2{font-size:17px;font-weight:700;margin:0 0 10px}
+.step h2{font-size:16px;font-weight:700;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;color:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:transparent;min-height:44px;padding:8px 16px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);min-height:44px;padding:8px 16px}
 button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 button.main{background:var(--lamp);border-color:var(--lamp);color:#2a2116;font-weight:700}
 button.rec{background:var(--rose);border-color:var(--rose);color:#2b1a18;font-weight:700}
+button.small{min-height:36px;padding:4px 12px;font-size:14px}
 button.pick-ok{background:#2f5e4a;border-color:var(--ok)}
 button.pick-no{border-color:var(--no);opacity:.7}
 button:disabled{cursor:default}
-.fb{margin:10px 0 0;font-size:15px}
+button[hidden]{display:none}
+.fb{margin:8px 0 0;font-size:15px}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
-.who{font-size:14px;color:var(--soft);margin:0 0 4px}
+.who{font-size:13px;color:var(--soft);margin:0 0 2px}
 .en{font:700 21px/1.4 "Zen Maru Gothic",sans-serif;margin:0}
-.ja{font:500 16px/1.5 "Zen Maru Gothic",sans-serif;color:var(--soft);margin:6px 0 0}
-.zh{margin:6px 0 0;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-.tags li{font-size:13px;background:rgba(255,255,255,.07);border-radius:8px;padding:3px 9px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.heard{margin:10px 0 0;font-size:15px;color:var(--soft);min-height:1.6em}
-.heard mark{background:none;color:var(--no);text-decoration:underline}
-.opt{display:block;width:100%;text-align:start;border-radius:14px;padding:12px 14px;margin-top:8px}
+.ja{font:500 16px/1.5 "Zen Maru Gothic",sans-serif;color:var(--soft);margin:4px 0 0}
+.zh{margin:4px 0 0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.tags li{font-size:12px;background:rgba(255,255,255,.08);border-radius:8px;padding:2px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.heard{margin:8px 0 0;font-size:15px;color:var(--soft);min-height:1.4em}
+.opt{display:block;width:100%;text-align:start;border-radius:14px;padding:10px 14px;margin-top:8px}
 .opt .zh{font-size:14px}
 .shift{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:700}
-.shift span{background:rgba(255,255,255,.07);border-radius:10px;padding:4px 10px}
+.shift span{background:rgba(255,255,255,.08);border-radius:10px;padding:4px 10px}
 .bar{display:inline-block;height:8px;border-radius:4px;background:var(--lamp);vertical-align:middle;margin-inline-start:6px}
-.note{font-size:13px;color:var(--soft);margin-top:18px}
-.hint{font-size:14px;color:var(--soft)}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+#showJa{min-height:36px;padding:4px 12px;font-size:13px}
 #showJa[aria-pressed=true]{background:#2f5e4a;border-color:var(--ok)}
-.warn{background:rgba(242,165,142,.15);border:1px solid var(--no);border-radius:12px;padding:10px 12px;font-size:15px;margin:12px 0 0}
-.warn a{color:var(--lamp)}
-.stat{font-size:14px;color:var(--soft);margin:8px 0 0;min-height:1.4em}
+.stat{font-size:14px;color:var(--soft);margin:6px 0 0;min-height:1.2em}
 .end li{margin:6px 0}
 button.playing{background:var(--rose);border-color:var(--rose);color:#2b1a18}
-.big{display:flex;gap:14px;margin-top:14px}
-.big .ico{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:20px;min-height:84px;padding:12px}
+.big{display:flex;gap:12px;margin-top:12px}
+.big .ico{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:20px;min-height:76px;padding:10px}
 .big .ico span{font-size:16px}
 .kara span{transition:color .15s}
 .kara .lit{color:var(--lamp)}
 .kara .miss{color:var(--no);text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.kara span{transition:none}}
-.kb{margin-top:12px}
-.kb input{flex:1 1 220px;font:16px/1.4 "Zen Maru Gothic",sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
+.kb{margin-top:10px}
+.kb input{flex:1 1 200px;font:16px/1.4 "Zen Maru Gothic",sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px}
 .kb input:focus-visible{outline:3px solid var(--lamp);outline-offset:1px}
+.drill{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.drill h3{font-size:15px;margin:0 0 6px;font-weight:700}
+.wchip{font:700 17px/1.2 "Zen Maru Gothic",sans-serif;border-color:var(--no);color:var(--no);background:rgba(242,165,142,.08)}
+.wchip.got{border-color:var(--ok);color:var(--ok);background:rgba(159,216,166,.1)}
+.wchip[aria-pressed=true]{outline:2px solid var(--lamp);outline-offset:2px}
+.wpr{margin-top:10px}
+.wpr .wbig{font:700 28px/1.2 "Zen Maru Gothic",sans-serif;margin:0;letter-spacing:.02em}
+.wbig span[aria-hidden]{color:var(--soft);margin:0 4px;font-weight:500}
+.syl{transition:color .15s}.syl.on{color:var(--lamp)}
+.wchip span[aria-hidden]{margin:0 2px;opacity:.6}
 </style>
 </head>
 <body>
-<main>
-<header>
+<div id="stage">
+ <div id="pic" role="img" aria-label="娜娜和 Mia 在客廳的插圖"></div>
+ <header id="hdr">
   <h1>Feel Lingo 語感心聲<small>第一集・面試前一晚（試玩版）</small></h1>
   <div class="dots" id="dots" aria-label="回合進度"></div>
-</header>
-<figure>
-  <div id="pic" role="img" aria-label="娜娜和 Mia 在客廳的插圖"></div>
-  <figcaption id="cap"></figcaption>
-</figure>
-<div class="row"><button id="showJa" aria-pressed="false">日文：關閉</button><span id="jaHint" class="hint"></span></div>
-<p id="sound" class="warn" hidden></p>
-<div id="steps"></div>
-<p class="note">試玩版的聲音是平淡的電腦語音，之後會換成有情緒的配音。跟讀只判斷念得對不對，不打分數。</p>
-</main>
+  <button id="showJa" aria-pressed="false">日文：關</button>
+ </header>
+ <section id="panel" aria-label="故事和練習">
+  <p id="cap"></p>
+  <div id="steps"></div>
+ </section>
+</div>
 <script>
 {
 /* 台詞資料。每一句的 audio 是之後放「有情緒配音檔」的位置：填上檔案網址就會改播那個檔案。 */
@@ -102,7 +114,7 @@ const R=[
  q2:{a:"擔心",o:["無聊","擔心","好笑","委屈"],why:"Mia 聽到娜娜看輕自己，開始擔心，很想馬上幫上忙。"},
  mia:{en:"Okay, so look them in the eye, don't talk too fast, have a question ready, and don't forget to smile!",ja:"よし、じゃあ相手の目を見て、早口にならないで、質問も用意して、あと笑顔も忘れないでね！",zh:"好，那你要看著對方的眼睛、不要講太快、準備一個問題，還有別忘了笑！",mood:"擔心、急著幫忙",lv:4,to:"娜娜",got:"被一堆要注意的事壓住",tone:"一口氣講完，很熱心",audio:""},
  from:["不安",4],to:["更慌",5],after:"Mia 是好意，可是一口氣給太多建議，娜娜又把筆記拿起來了。"},
-{t:"晚上 9:50，小雨",
+{t:"晚上 9:50，小雨",guess:true,
  scene:"娜娜緊抓著筆記，Mia 還想再說下去。",
  q1:{a:"慌張",o:["平靜","開心","慌張","無聊"],why:"建議越多，她越覺得自己還沒準備好。"},
  nana:{en:"Mia, you're making me even more nervous.",ja:"ミア、そう言われると余計緊張しちゃう。",zh:"Mia，你這樣講我更緊張了。",mood:"慌張",lv:5,to:"Mia",tone:"不是生氣，是快撐不住",audio:""},
@@ -205,14 +217,16 @@ const scene=(st)=>{
  const nana=person({x:172,y:118,who:"nana",stand:false,...st.nana});
  const mia=person({x:miaPos[0],y:miaPos[1],who:"mia",stand:miaPos[2],f:st.miaF,h:st.miaH,jacket:st.miaJacket});
  const jacketOnChair=!st.miaJacket?`<path d="M318 120 q20 -6 40 0 l4 34 q-24 6 -48 0z" fill="${JACKET}" opacity=".95"/>`:"";
- return `<svg viewBox="8 26 468 234" xmlns="http://www.w3.org/2000/svg">
+ return `<svg viewBox="8 26 468 234" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
 <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .09 0"/></filter>
 <radialGradient id="glow" cx="104" cy="78" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd59a" stop-opacity=".55"/><stop offset=".45" stop-color="#f2b77a" stop-opacity=".18"/><stop offset="1" stop-color="#1c3a3b" stop-opacity="0"/></radialGradient>
-<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6b63"/><stop offset="1" stop-color="#6d8577"/></linearGradient>
+<linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="230"><stop offset="0" stop-color="#4f6b63"/><stop offset="1" stop-color="#6d8577"/></linearGradient>
 <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22364d"/><stop offset="1" stop-color="#3b5770"/></linearGradient>
+<pattern id="plank" width="40" height="16" y="222" patternUnits="userSpaceOnUse"><path d="M0 0h40" stroke="#7a5c47" stroke-width="1.5"/></pattern>
 </defs>
+<rect x="-2000" y="-2000" width="4480" height="2232" fill="url(#wall)"/><rect x="-2000" y="222" width="4480" height="3000" fill="#8a6a52"/><rect x="-2000" y="222" width="4480" height="3000" fill="url(#plank)"/>
 <g filter="url(#wc)">
 <rect width="480" height="230" fill="url(#wall)"/>
 <rect y="222" width="480" height="48" fill="#8a6a52"/><path d="M0 238h480M0 254h480" stroke="#7a5c47" stroke-width="1.5"/>
@@ -234,8 +248,8 @@ ${nana}
 ${mia}
 <g filter="url(#wc)"><rect x="150" y="214" width="112" height="10" rx="4" fill="#a98466"/><rect x="158" y="224" width="5" height="24" fill="#7a5c47"/><rect x="250" y="224" width="5" height="24" fill="#7a5c47"/></g>
 ${tbl}
-<rect width="480" height="270" fill="url(#glow)"/>
-<rect width="480" height="270" filter="url(#grain)"/>
+<rect x="-800" y="-600" width="2080" height="1800" fill="url(#glow)"/>
+
 </svg>`;};
 
 /* 跟讀比對：寬鬆，看字詞有沒有大致念到 */
@@ -248,7 +262,7 @@ const check=(target,said)=>{const a=words(target),b=words(said);const n=a.length
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const steps=$("steps"),pic=$("pic"),cap=$("cap"),dots=$("dots"),jaBox=$("showJa"),jaHint=$("jaHint"),soundBox=$("sound");
+const stage=$("stage"),hdr=$("hdr"),panel=$("panel"),steps=$("steps"),pic=$("pic"),cap=$("cap"),dots=$("dots"),jaBox=$("showJa");
 let jaOn=false;
 const cuse=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 let r=0,tts=null,dict=null,dictState="wait";
@@ -263,7 +277,7 @@ let voices=[];const loadVoices=()=>{try{voices=speechSynthesis.getVoices()||[]}c
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}catch(e){}
 /* 播放：同一時間只會有一個聲音；播放中再按一次就停止 */
 let curBtn=null;
-const setBtn=(b,on)=>{if(!b)return;const lbl=b.querySelector("span")||b;if(!b.dataset.lbl)b.dataset.lbl=lbl.textContent;lbl.textContent=on?"停止":b.dataset.lbl;b.classList.toggle("playing",on);b.setAttribute("aria-pressed",on);};
+const setBtn=(b,on)=>{if(!b)return;if(b.dataset.keep!==undefined){b.classList.toggle("playing",on);b.setAttribute("aria-pressed",on);return;}const lbl=b.querySelector(".lbl")||b.querySelector("span")||b;if(!b.dataset.lbl)b.dataset.lbl=lbl.textContent;lbl.textContent=on?"停止":b.dataset.lbl;b.classList.toggle("playing",on);b.setAttribute("aria-pressed",on);};
 const stopAll=()=>{token++;
  if(player){try{player.pause()}catch(e){}player=null;}
  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
@@ -280,130 +294,247 @@ const speak=(line,who,slow,st,btn)=>{
   if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance){fail("這個瀏覽器沒有語音功能");return;}
   let began=false;
   try{speechSynthesis.cancel();
-   const u=new SpeechSynthesisUtterance(line.en);u.lang="en-US";u.rate=slow?.7:.95;u.pitch=who==="nana"?1.15:1;
+   const u=new SpeechSynthesisUtterance(line.en);u.lang="en-US";u.rate=slow?.5:.95;u.pitch=who==="nana"?1.15:1;
    loadVoices();const v=voices.find(x=>/^en[-_]US/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
    u.onstart=()=>{began=true};u.onend=ok;u.onerror=()=>{if(!began)fail("語音被擋下來");else ok();};
    speechSynthesis.speak(u);
    setTimeout(()=>{if(!began&&my===token&&!speechSynthesis.speaking)fail("沒有開始播放");},3500);
   }catch(e){fail("語音功能出錯");}};
- if(tts){tts.speak(line.en,{voice:who==="nana"?"airy":"rounded",language:"en",rate:slow?.75:1}).then(ok).catch(e=>{if(my!==token)return;const c=e&&e.code;if(c==="viewer_stopped")ok();else viaBrowser();});return;}
+ if(tts){tts.speak(line.en,{voice:who==="nana"?"airy":"rounded",language:"en",rate:slow?.55:1}).then(ok).catch(e=>{if(my!==token)return;const c=e&&e.code;if(c==="viewer_stopped")ok();else viaBrowser();});return;}
  viaBrowser();};
-const drawDots=()=>{dots.innerHTML=R.map((_,i)=>`<i class="${i<r?"done":i===r?"on":""}"></i>`).join("")};
-const setPic=(phase)=>{pic.innerHTML=scene(S[r][phase]);};
-const add=html=>{const d=document.createElement("section");d.className="step";d.innerHTML=html;steps.appendChild(d);d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});return d;};
-const lineHTML=(l,name)=>`<p class="who">${name} 對 ${l.to} 說</p><p class="en">${esc(l.en)}</p><p class="ja"${jaOn?"":" hidden"}>${esc(l.ja)}</p><p class="zh">${esc(l.zh)}</p>
-<ul class="tags"><li>心情：${l.mood}</li><li>強度：${l.lv} / 5</li>${l.got?`<li>娜娜聽到的感受：${l.got}</li>`:""}<li>配音提示：${l.tone}</li></ul>`;
-
-const quiz=(title,q,who,next)=>{
- const d=add(`<h2>${title}</h2><div class="chips">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><p class="fb" aria-live="polite"></p>`);
- const fb=d.querySelector(".fb");
- d.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-  if(b.dataset.o===q.a){b.classList.add("pick-ok");d.querySelectorAll("button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="✓ "+q.why;next();}
-  else{b.classList.add("pick-no");b.disabled=true;fb.className="fb no";fb.textContent="再想想看，注意"+(who==="nana"?"娜娜":"Mia")+"現在的處境。";}
- });};
-
 const ICON_SPK='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const ICON_MIC='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const drawDots=()=>{dots.innerHTML=R.map((_,i)=>`<i class="${i<r?"done":i===r?"on":""}"></i>`).join("")};
+/* 繪本版面：圖是整個背景，依螢幕大小決定看圖的哪一塊，文字框放在圖上 */
+const FOCUS={tall:[100,40,292,212],wide:[10,32,466,222]};
+const layout=()=>{
+ const W=stage.clientWidth,H=stage.clientHeight,top=hdr.offsetHeight;if(!W||!H)return;
+ let f,aw,ah;const ax=0,ay=top;
+ if(W/H>1.1){const pw=Math.round(Math.min(440,W*.46));f=FOCUS.wide;aw=W-pw-24;ah=H-top;
+  Object.assign(panel.style,{left:"auto",right:"12px",width:pw+"px",top:(top+10)+"px",bottom:"12px"});}
+ else{f=FOCUS.tall;aw=W;ah=Math.min(W*f[3]/f[2],H*.46);ah=Math.max(90,Math.min(ah,H-top-250));
+  const side=Math.max(10,Math.round((W-620)/2));
+  Object.assign(panel.style,{left:side+"px",right:side+"px",width:"auto",top:Math.round(top+ah-4)+"px",bottom:"10px"});}
+ const svg=pic.querySelector("svg");if(!svg)return;
+ const s=Math.min(aw/f[2],ah/f[3]),cx=f[0]+f[2]/2,cy=f[1]+f[3]/2;
+ svg.setAttribute("viewBox",`${(cx-(ax+aw/2)/s).toFixed(1)} ${(cy-(ay+ah/2)/s).toFixed(1)} ${(W/s).toFixed(1)} ${(H/s).toFixed(1)}`);};
+addEventListener("resize",layout);
+try{if(window.ResizeObserver)new ResizeObserver(layout).observe(stage);}catch(e){}
+const setPic=phase=>{pic.innerHTML=scene(S[r][phase]);layout();};
+const add=html=>{const d=document.createElement("section");d.className="step";d.innerHTML=html;steps.appendChild(d);
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ requestAnimationFrame(()=>{try{panel.scrollTo({top:Math.max(0,d.offsetTop-8),behavior:reduce?"auto":"smooth"})}catch(e){panel.scrollTop=Math.max(0,d.offsetTop-8)}});return d;};
+const lineHTML=(l,name)=>`<p class="who">${name} 對 ${l.to} 說</p><p class="en">${esc(l.en)}</p><p class="ja"${jaOn?"":" hidden"}>${esc(l.ja)}</p><p class="zh">${esc(l.zh)}</p>
+<ul class="tags"><li>心情：${l.mood}（${l.lv}/5）</li>${l.got?`<li>娜娜聽到的感受：${l.got}</li>`:""}<li>配音提示：${l.tone}</li></ul>`;
+/* 心情題：一場只在關鍵回合猜一次 */
+const quiz=(title,q,who,next)=>{
+ const d=add(`<h2>${title}</h2><div class="chips">${q.o.map(o=>`<button data-o="${o}">${o}</button>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row" hidden><button class="main" data-a="go">繼續</button></div>`);
+ const fb=d.querySelector(".fb"),row=d.querySelector(".row"),go=d.querySelector('[data-a="go"]');
+ /* 選了就算數，不能改，故事直接往前 */
+ d.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{d.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);
+  const right=b.dataset.o===q.a;b.classList.add(right?"pick-ok":"pick-no");
+  fb.className="fb "+(right?"ok":"no");fb.textContent=right?"✓ "+q.why:`故事裡的${who==="nana"?"娜娜":"Mia"}是「${q.a}」。${q.why}`;row.hidden=false;});
+ go.onclick=()=>{go.disabled=true;row.hidden=true;next();};};
+const ICON_SM='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+/* 聽使用者念：先用 Claude 聽寫，沒有就用瀏覽器的語音辨識 */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dictH=null,dictWired=false,curListen=null;
+const wireDict=()=>{if(dictWired||!dict)return;dictWired=true;
+ dict.onPartial(({text})=>{if(dictH)dictH.partial(text)});
+ dict.onFinal(({text})=>{if(dictH)dictH.final(text)});
+ dict.onState(({state})=>{if(state==="idle"&&dictH)dictH.idle()});};
+const listen=h=>{
+ if(curListen)curListen.cancel();
+ stopAll();
+ let text="",live="",over=false,sr=null;
+ const all=()=>(text+" "+live).trim();
+ const close=()=>{over=true;curListen=null;dictH=null;};
+ const finish=()=>{if(over)return;close();h.done(all());};
+ const fail=why=>{if(over)return;close();h.blocked(why);};
+ const ctl={
+  cancel(){if(over)return;close();try{if(sr)sr.abort();else if(dict)dict.stop().catch(()=>{});}catch(e){}if(h.cancelled)h.cancelled();},
+  stop(){if(over)return;if(sr){try{sr.stop()}catch(e){finish()}}else if(dict){dict.stop().catch(()=>{}).finally(finish);}else finish();}};
+ if(dictState==="ok"&&dict){wireDict();curListen=ctl;
+  dictH={partial:t=>{if(!over){live=t;h.live(all());}},final:t=>{if(!over){text+=" "+t;live="";h.live(all());}},idle:()=>finish()};
+  h.start();
+  dict.start().catch(e=>{const c=e&&(e.code||e);fail(c==="not_granted"?"沒有允許麥克風":"麥克風沒有啟動，正在通話時可能被佔住");});
+  return ctl;}
+ if(!SR){h.blocked(dictState==="wait"?"語音辨識還在準備，等幾秒再按一次":"這個瀏覽器的這個畫面不提供語音辨識");return null;}
+ try{sr=new SR();}catch(e){h.blocked("語音辨識無法啟動");return null;}
+ curListen=ctl;
+ sr.lang="en-US";sr.interimResults=true;sr.continuous=false;sr.maxAlternatives=1;
+ let err=false;
+ sr.onresult=ev=>{let f="",l="";for(let i=0;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)f+=" "+t;else l+=" "+t;}text=f;live=l;if(!over)h.live(all());};
+ sr.onerror=ev=>{err=true;const c=ev.error;if(over)return;
+  if(c==="not-allowed"||c==="service-not-allowed")fail("瀏覽器不讓這一頁用麥克風，在 claude.ai 裡打開時常會這樣");
+  else if(c==="audio-capture")fail("找不到麥克風，或正在通話被佔住");
+  else if(c==="no-speech"){close();h.none();}
+  else if(c!=="aborted")fail("語音辨識出錯："+c);};
+ sr.onend=()=>{if(!err)finish();else if(!over)close();};
+ h.start();
+ try{sr.start();}catch(e){fail("語音辨識無法啟動");}
+ return ctl;};
+const say=(line,who,slow,st,btn)=>{if(curListen)curListen.cancel();speak(line,who,slow,st,btn);};
+/* 這一集沒念到、之後要複習的字 */
+const review=new Map();
+const clean=t=>t.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,"");
+/* 拆音節：故事裡的字先查表，其他用母音規則拆。say 是給電腦語音念的拼法，念起來比較像那一節的音 */
+const SYL={practicing:[["prac","prack"],["tic","tiss"],["ing","sing"]],tomorrow:[["to","tuh"],["mor","mar"],["row","row"]],
+ interviewer:[["in","in"],["ter","ter"],["view","view"],["er","er"]],really:[["real","ree"],["ly","lee"]],maybe:[["may","may"],["be","bee"]],
+ making:[["mak","may"],["ing","king"]],even:[["e","ee"],["ven","vin"]],nervous:[["ner","ner"],["vous","vuss"]],mia:[["Mi","mee"],["a","uh"]],
+ anytime:[["an","en"],["y","ee"],["time","time"]],breakfast:[["break","brek"],["fast","fust"]],forget:[["for","fur"],["get","get"]],believe:[["be","bih"],["lieve","leeve"]],
+ interviewers:[["in","in"],["ter","ter"],["view","view"],["ers","ers"]],practice:[["prac","prack"],["tice","tiss"]]};
+const sylOf=w=>{const k=w.toLowerCase().replace(/'.*$/,"");
+ if(SYL[k]&&!/'/.test(w)){const a=SYL[k].map(x=>[...x]);if(/^[A-Z]/.test(w))a[0][0]=a[0][0][0].toUpperCase()+a[0][0].slice(1);return a;}
+ let parts=w.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy]*$|[^aeiouy](?=[^aeiouy]))?/gi)||[w];
+ if(parts.join("")!==w)parts=[w];
+ if(parts.length>1&&/^[^aeiouy]*e$/i.test(parts[parts.length-1])){const e=parts.pop();parts[parts.length-1]+=e;}
+ return parts.map(x=>[x,x]);};
+const sylHTML=w=>sylOf(w).map(([t])=>`<span class="syl">${esc(t)}</span>`).join('<span aria-hidden="true">·</span>');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const browserSay=(text,rate)=>new Promise(res=>{
+ if(!("speechSynthesis" in window)||!window.SpeechSynthesisUtterance)return res(false);
+ let fin=false;const end=v=>{if(!fin){fin=true;res(v)}};
+ try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;loadVoices();
+  const v=voices.find(x=>/^en[-_]US/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+  u.onend=()=>end(true);u.onerror=()=>end(false);speechSynthesis.speak(u);
+  setTimeout(()=>{if(!speechSynthesis.speaking)end(false)},3500);setTimeout(()=>end(true),8000);}catch(e){end(false)}});
+const sayOne=(text,rate,my)=>{if(my!==token)return Promise.resolve(false);
+ if(tts)return tts.speak(text,{voice:"airy",language:"en",rate}).then(()=>true).catch(e=>(e&&e.code==="viewer_stopped")?false:browserSay(text,rate));
+ return browserSay(text,rate);};
+/* 單字慢慢念：一節一節念，每節中間停一下，最後整個字慢慢念一次。再按一次就停 */
+const sayWord=async(w,st,btn,box)=>{
+ if(curListen)curListen.cancel();
+ const same=curBtn===btn;stopAll();if(same&&btn){if(st)st.textContent="";return;}
+ const my=token;curBtn=btn;setBtn(btn,true);if(st)st.textContent="";
+ const parts=sylOf(w),sp=box?[...box.querySelectorAll(".syl")]:[];
+ const mark=i=>sp.forEach((s,j)=>s.classList.toggle("on",i===-1||j===i));
+ let okAny=false;
+ if(parts.length>1){for(let i=0;i<parts.length;i++){if(my!==token)return;mark(i);okAny=(await sayOne(parts[i][1],.6,my))||okAny;if(my!==token)return;await wait(450);}}
+ if(my!==token)return;mark(-1);okAny=(await sayOne(w,.55,my))||okAny;
+ if(my!==token)return;mark(null);setBtn(btn,false);curBtn=null;
+ if(!okAny&&st)noSound(st,"語音放不出來");};
 const readAlong=(line,next)=>{
  const d=add(`<h2>聽娜娜說，然後跟著念一遍</h2>${lineHTML(line,"娜娜")}
  <div class="big"><button class="ico main" data-a="play">${ICON_SPK}<span>娜娜念</span></button><button class="ico rec" data-a="rec">${ICON_MIC}<span>我來念</span></button></div>
- <div class="row"><button data-a="slow">娜娜慢慢念</button></div>
+ <div class="row"><button class="small" data-a="slow">娜娜慢慢念</button><button class="small" data-a="skip">先跳過這句</button></div>
  <p class="stat" aria-live="polite"></p><p class="heard" aria-live="polite"></p>
+ <div class="drill" hidden><h3>這幾個字沒聽清楚，點一個來單獨練</h3><p class="hint" style="margin:0 0 6px">字會拆成音節，先一節一節念，再整個字念。</p><div class="chips wl"></div>
+  <div class="wpr" hidden><p class="wbig" lang="en"></p><div class="row"><button class="main small" data-w="play">${ICON_SM} <span class="lbl">一節一節慢慢聽</span></button><button class="rec small" data-w="rec">念這個字</button></div><p class="fb wfb" aria-live="polite"></p></div>
+  <p class="hint">練好了，可以按上面的「整句再念一次」。</p></div>
+ <div class="row" data-a="nextrow" hidden><button class="main" data-a="next">下一句</button><span class="hint nh"></span></div>
  <div class="kb" hidden><p class="hint">備用方法：點下面的框，按手機鍵盤上的麥克風，用英文念，念完按「檢查」。</p>
- <div class="row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" enterkeyhint="done" placeholder="念出來的字會出現在這裡" aria-label="念出來的英文"><button class="rec" data-a="chk">檢查</button></div></div>
- <div class="row"><button data-a="self">沒辦法念，我自己念過了</button><button data-a="skip">先跳過</button></div>`);
- const heard=d.querySelector(".heard"),rec=d.querySelector('[data-a="rec"]'),recLbl=rec.querySelector("span"),st=d.querySelector(".stat"),kb=d.querySelector(".kb"),inp=kb.querySelector("input");
- const pb=d.querySelector('[data-a="play"]'),sb=d.querySelector('[data-a="slow"]');
- pb.onclick=()=>speak(line,"nana",false,st,pb);sb.onclick=()=>speak(line,"nana",true,st,sb);
+ <div class="row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" enterkeyhint="done" placeholder="念出來的字會出現在這裡" aria-label="念出來的英文"><button class="rec" data-a="chk">檢查</button></div></div>`);
+ const q=s=>d.querySelector(s);
+ const heard=q(".heard"),rec=q('[data-a="rec"]'),recLbl=rec.querySelector("span"),st=q(".stat"),kb=q(".kb"),inp=kb.querySelector("input");
+ const drill=q(".drill"),wl=q(".wl"),wpr=q(".wpr"),wbig=q(".wbig"),wfb=q(".wfb"),wplay=q('[data-w="play"]'),wrec=q('[data-w="rec"]');
+ const nextRow=q('[data-a="nextrow"]'),nextBtn=q('[data-a="next"]'),nh=q(".nh");
+ const pb=q('[data-a="play"]'),sb=q('[data-a="slow"]');
+ pb.onclick=()=>say(line,"nana",false,st,pb);sb.onclick=()=>say(line,"nana",true,st,sb);
  /* 卡拉 OK 字幕：念到的字會亮起來 */
- const toks=line.en.split(/\s+/),en=d.querySelector(".en");
+ const toks=line.en.split(/\s+/),en=q(".en");
  en.innerHTML=toks.map(t=>`<span>${esc(t)}</span>`).join(" ");en.classList.add("kara");
  const spans=[...en.querySelectorAll("span")];
- const light=(said,final)=>{const res=check(line.en,said||"");let k=0;
+ let missIdx=[];
+ const light=(said,final)=>{const res=check(line.en,said||"");let k=0;const miss=[];
   toks.forEach((t,i)=>{const n=words(t).length;const hit=n?res.hit.slice(k,k+n).every(Boolean):true;k+=n;
-   spans[i].classList.toggle("lit",hit&&!!said);spans[i].classList.toggle("miss",!!final&&!hit);});
-  return res;};
- let done=false;const finish=()=>{if(done)return;done=true;d.querySelectorAll('[data-a="self"],[data-a="skip"]').forEach(b=>b.hidden=true);next();};
- d.querySelector('[data-a="skip"]').onclick=()=>{heard.textContent="跳過了，之後可以再回來練。";finish();};
- d.querySelector('[data-a="self"]').onclick=()=>{heard.textContent="好，繼續往下。";finish();};
- const judge=said=>{said=said.trim();
+   spans[i].classList.toggle("lit",hit&&!!said);spans[i].classList.toggle("miss",!!final&&!hit);if(!hit)miss.push(i);});
+  if(final)missIdx=miss;return res;};
+ let tries=0,done=false,passed=false;const got=new Set();
+ const missWords=()=>[...new Set(missIdx.map(i=>clean(toks[i])).filter(Boolean))];
+ const finish=()=>{if(done)return;done=true;if(curListen)curListen.cancel();stopAll();
+  missWords().filter(w=>!got.has(w.toLowerCase())).forEach(w=>{if(!review.has(w.toLowerCase()))review.set(w.toLowerCase(),w);});
+  d.querySelectorAll('[data-a="skip"],[data-a="next"],[data-a="rec"],[data-a="chk"],[data-w="rec"]').forEach(b=>b.disabled=true);nextRow.hidden=true;next();};
+ q('[data-a="skip"]').onclick=()=>{heard.textContent="跳過了，最後可以按「再玩一次」重練。";finish();};
+ nextBtn.onclick=finish;
+ const showNext=msg=>{nextRow.hidden=false;nh.textContent=msg||"";};
+ /* 單字練習：點一個沒念到的字，聽、念，對了變綠色 */
+ let curW=null,wctl=null;
+ const pickWord=(w,chip)=>{if(curListen)curListen.cancel();stopAll();curW=w;
+  wl.querySelectorAll(".wchip").forEach(c=>c.setAttribute("aria-pressed",c===chip));
+  wpr.hidden=false;wbig.innerHTML=sylHTML(w);wfb.className="fb wfb";wfb.textContent="";wrec.textContent="念這個字";};
+ wplay.onclick=()=>{if(curW)sayWord(curW,wfb,wplay,wbig);};
+ wrec.onclick=()=>{if(!curW)return;
+  if(wctl&&curListen===wctl){wctl.stop();return;}
+  const w=curW,chip=[...wl.querySelectorAll(".wchip")].find(c=>c.dataset.w===w);
+  wctl=listen({start:()=>{wrec.textContent="念完按這裡";wfb.className="fb wfb";wfb.textContent="請念：「"+w+"」";},
+   live:t=>{wfb.textContent="聽到："+t;},
+   done:t=>{wrec.textContent="再念一次";
+    if(t&&check(w,t).ok){wfb.className="fb wfb ok";wfb.textContent="✓ 念對了";got.add(w.toLowerCase());if(chip)chip.classList.add("got");
+     const left=missWords().filter(x=>!got.has(x.toLowerCase()));if(!left.length&&!passed)heard.innerHTML=`這幾個字都練好了，按上面的「整句再念一次」試試看。`;}
+    else{wfb.className="fb wfb no";wfb.textContent=t?`再試一次，聽到：${t}`:"沒有聽到聲音，再試一次。";}},
+   none:()=>{wrec.textContent="念這個字";wfb.className="fb wfb no";wfb.textContent="沒有聽到聲音，再試一次。";},
+   blocked:why=>{wrec.textContent="念這個字";blocked(why);},
+   cancelled:()=>{wrec.textContent="念這個字";}});};
+ const showDrill=list=>{if(!list.length){drill.hidden=true;return;}
+  drill.hidden=false;wpr.hidden=true;curW=null;
+  wl.innerHTML=list.map(w=>`<button class="wchip${got.has(w.toLowerCase())?" got":""}" data-w="${esc(w)}" aria-pressed="false" lang="en">${esc(w)}</button>`).join("");
+  wl.querySelectorAll(".wchip").forEach(c=>c.onclick=()=>pickWord(c.dataset.w,c));};
+ const judge=said=>{said=(said||"").trim();
   if(!said){heard.textContent="沒有聽到聲音，再按「我來念」試一次。";return;}
   if(/[぀-ヿ㐀-鿿]/.test(said)&&!/[a-z]{3}/i.test(said)){heard.textContent="聽成中文或日文了，請用英文再念一次。";return;}
-  const res=light(said,true);
-  if(res.ok){heard.innerHTML=`<span class="fb ok">✓ 念對了</span>　聽到：${esc(said)}`;finish();}
-  else heard.innerHTML=`<span class="fb no">差有點多，再試一次</span><br>上面標紅色底線的字沒聽清楚。<br>聽到：${esc(said)}`;};
+  tries++;const res=light(said,true);const list=missWords();recLbl.textContent="整句再念一次";
+  if(res.ok){passed=true;
+   heard.innerHTML=`<span class="fb ok">✓ 念對了</span>${list.length?"　紅色底線的字可以再單獨練一下。":""}<br>聽到：${esc(said)}`;
+   showDrill(list);showNext("");}
+  else{heard.innerHTML=`<span class="fb no">差有點多</span>　先練紅色底線的字，再整句念一次。<br>聽到：${esc(said)}`;
+   showDrill(list);
+   if(tries>=2)showNext("沒念到的字會記下來，最後一起複習。");}};
  kb.querySelector('[data-a="chk"]').onclick=()=>judge(inp.value);
  inp.oninput=()=>light(inp.value,false);
  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();judge(inp.value);}};
- const blocked=why=>{listening=false;recLbl.textContent="我來念";kb.hidden=false;
-  heard.textContent=`這一頁拿不到麥克風（${why}）。可以先用下面的備用方法，或按「沒辦法念」繼續。`;};
- let text="",live="",listening=false,sr=null;
- const show=()=>{const t=(text+" "+live).trim();heard.textContent="聽到："+t;light(t,false);};
- const end=()=>{if(!listening)return;listening=false;recLbl.textContent="再念一次";judge(text+" "+live);};
- let wired=false;
- const wireDict=()=>{if(wired||!dict)return;wired=true;
-  dict.onPartial(({text:t})=>{if(listening&&!sr){live=t;show();}});
-  dict.onFinal(({text:t})=>{if(listening&&!sr){text+=" "+t;live="";show();}});
-  dict.onState(({state})=>{if(state==="idle"&&listening&&!sr)end();});};
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const blocked=why=>{st.textContent="";kb.hidden=false;
+  heard.textContent=`這一頁拿不到麥克風（${why}）。可以先用下面的備用方法，或按「下一句」繼續。`;showNext("");};
+ let ctl=null;
+ const recIdle=()=>{recLbl.textContent=tries?"整句再念一次":"我來念";};
  rec.onclick=()=>{
-  if(listening){ if(sr){try{sr.stop()}catch(e){end();}} else if(dict){rec.disabled=true;dict.stop().catch(()=>{}).finally(()=>{rec.disabled=false;end();});} return;}
-  stopAll();text="";live="";light("",false);heard.textContent="";
-  if(dictState==="ok"&&dict){wireDict();sr=null;listening=true;recLbl.textContent="念完按這裡";st.textContent="請開始念……";
-   dict.start().then(()=>{st.textContent="";}).catch(e=>{const c=e&&(e.code||e);st.textContent="";blocked(c==="not_granted"?"沒有允許麥克風":"麥克風沒有啟動，正在通話時可能被佔住");});return;}
-  if(!SR){blocked(dictState==="wait"?"語音辨識還在準備，等幾秒再按一次":"這個瀏覽器的這個畫面不提供語音辨識");return;}
-  try{sr=new SR();}catch(e){blocked("語音辨識無法啟動");return;}
-  sr.lang="en-US";sr.interimResults=true;sr.continuous=false;sr.maxAlternatives=1;
-  let gotErr=false;
-  sr.onresult=ev=>{let f="",l="";for(let i=0;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)f+=" "+t;else l+=" "+t;}text=f;live=l;show();};
-  sr.onerror=ev=>{gotErr=true;const c=ev.error;st.textContent="";
-   if(c==="not-allowed"||c==="service-not-allowed")blocked("網頁在 claude.ai 的保護框裡，麥克風被擋下來");
-   else if(c==="audio-capture")blocked("找不到麥克風，或正在通話被佔住");
-   else if(c==="no-speech"){listening=false;recLbl.textContent="我來念";heard.textContent="沒有聽到聲音，再按「我來念」試一次。";}
-   else blocked("語音辨識出錯："+c);};
-  sr.onend=()=>{st.textContent="";if(!gotErr)end();sr=null;};
-  listening=true;recLbl.textContent="念完按這裡";st.textContent="請開始念……";
-  try{sr.start();}catch(e){blocked("語音辨識無法啟動");}
- };
+  if(ctl&&curListen===ctl){ctl.stop();return;}
+  light("",false);heard.textContent="";
+  ctl=listen({start:()=>{recLbl.textContent="念完按這裡";st.textContent="請開始念……";},
+   live:t=>{st.textContent="";heard.textContent="聽到："+t;light(t,false);},
+   done:t=>{st.textContent="";recIdle();judge(t);},
+   none:()=>{st.textContent="";recIdle();heard.textContent="沒有聽到聲音，再按「我來念」試一次。";},
+   blocked:why=>{recIdle();blocked(why);},
+   cancelled:()=>{st.textContent="";recIdle();}});};
 };
 const miaReply=(line,next)=>{
- const d=add(`<h2>聽 Mia 的回應（這一步只聽）</h2>${lineHTML(line,"Mia")}<div class="row"><button class="main" data-a="play">聽一次</button><button data-a="slow">慢一點</button><button data-a="go">看娜娜的心情</button></div><p class="stat" aria-live="polite"></p>`);
+ const d=add(`<h2>聽 Mia 的回應（這一步只聽）</h2>${lineHTML(line,"Mia")}<div class="row"><button class="main" data-a="play">${ICON_SM} <span class="lbl">聽一次</span></button><button data-a="slow">慢一點</button><button data-a="go">看娜娜的心情</button></div><p class="stat" aria-live="polite"></p>`);
  const st=d.querySelector(".stat");
  const pb=d.querySelector('[data-a="play"]'),sb=d.querySelector('[data-a="slow"]');
- pb.onclick=()=>speak(line,"mia",false,st,pb);sb.onclick=()=>speak(line,"mia",true,st,sb);
- const go=d.querySelector('[data-a="go"]');go.onclick=()=>{go.disabled=true;next();};};
-
+ pb.onclick=()=>say(line,"mia",false,st,pb);sb.onclick=()=>say(line,"mia",true,st,sb);
+ const go=d.querySelector('[data-a="go"]');go.onclick=()=>{go.disabled=true;stopAll();next();};};
+/* 選了就算數，不能改 */
 const choose=(rd,next)=>{
- const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px">${esc(c.en)}</span><span class="ja" style="display:block"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh" style="display:block">${esc(c.zh)}</span></button>`).join("")}<p class="fb" aria-live="polite"></p>`);
- const fb=d.querySelector(".fb");let ended=false;
- d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(ended)return;const c=rd.choice[+b.dataset.i];
+ const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2><p class="hint">選了就不能改，故事會照著往下走。</p>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px;display:block">${esc(c.en)}</span><span class="ja" style="display:block"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh" style="display:block">${esc(c.zh)}</span></button>`).join("")}<p class="fb" aria-live="polite"></p><div class="row" hidden><button class="main" data-a="go">聽 Mia 怎麼說</button></div>`);
+ const fb=d.querySelector(".fb"),row=d.querySelector(".row"),go=d.querySelector('[data-a="go"]');
+ d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const c=rd.choice[+b.dataset.i];d.querySelectorAll(".opt").forEach(x=>x.disabled=true);
   if(c.story){b.classList.add("pick-ok");fb.className="fb ok";fb.textContent="✓ 故事裡的 Mia 就是這樣說的。"+c.why;}
   else{b.classList.add("pick-no");fb.className="fb no";fb.textContent=c.why+" 故事裡的 Mia 換了一種說法。";}
-  ended=true;d.querySelectorAll(".opt").forEach(x=>x.disabled=true);next();});};
-
+  row.hidden=false;});
+ go.onclick=()=>{go.disabled=true;row.hidden=true;next();};};
 const shift=(rd,next)=>{
- setPic("after");cap.innerHTML=`<b>${esc(R[r].t)}</b>　${esc(rd.after)}`;
+ setPic("after");cap.innerHTML=`<b>回合 ${r+1}・${esc(R[r].t)}</b>　${esc(rd.after)}`;
  const last=r===R.length-1;
- const d=add(`<h2>娜娜的心情變了</h2><div class="shift"><span>${rd.from[0]} ${rd.from[1]}</span>→<span>${rd.to[0]} ${rd.to[1]}</span></div><p class="zh">${esc(rd.after)}</p><div class="row"><button class="main">${last?"看這一集的心情線":"下一回合"}</button></div>`);
+ const d=add(`<h2>娜娜的心情變了</h2><div class="shift"><span>${rd.from[0]} ${rd.from[1]}</span>→<span>${rd.to[0]} ${rd.to[1]}</span></div><div class="row"><button class="main">${last?"看這一集的心情線":"下一回合"}</button></div>`);
  const b=d.querySelector("button");b.onclick=()=>{b.disabled=true;next();};};
-
-const ending=()=>{r=R.length;drawDots();
- const d=add(`<h2>第一集完成</h2><p>娜娜這一晚的心情：</p><ul class="end">${R.map((x,i)=>`<li>回合 ${i+1}：${x.from[0]} → ${x.to[0]}<span class="bar" style="width:${x.to[1]*14}px"></span></li>`).join("")}</ul><p class="zh">Mia 一開始是好意，卻講太多；換一種說法後，娜娜才放心。</p><div class="row"><button class="main">從頭再玩一次</button></div>`);
- d.querySelector("button").onclick=()=>{r=0;start();scrollTo({top:0});};};
-
+const ending=()=>{r=R.length;drawDots();cap.innerHTML="<b>第一集完成</b>";
+ const rv=[...review.values()];
+ const d=add(`<h2>娜娜這一晚的心情</h2><ul class="end">${R.map((x,i)=>`<li>回合 ${i+1}：${x.from[0]} → ${x.to[0]}<span class="bar" style="width:${x.to[1]*14}px"></span></li>`).join("")}</ul><p class="zh">Mia 一開始是好意，卻講太多；換一種說法後，娜娜才放心。</p>
+ ${rv.length?`<div class="drill"><h3>要再練的字（點一下，一節一節慢慢聽）</h3><div class="chips">${rv.map(w=>`<button class="wchip" data-keep data-w="${esc(w)}" lang="en">${sylHTML(w)}</button>`).join("")}</div><p class="stat" aria-live="polite"></p></div>`:`<p class="fb ok">每一句都念到了！</p>`}
+ <div class="row"><button class="main" data-a="again">再玩一次</button></div><p class="hint">試玩版的聲音是平淡的電腦語音，之後會換成有情緒的配音。</p>`);
+ const st=d.querySelector(".stat");
+ d.querySelectorAll(".wchip").forEach(c=>c.onclick=()=>sayWord(c.dataset.w,st,c,c));
+ d.querySelector('[data-a="again"]').onclick=()=>{stopAll();review.clear();r=0;round();};};
 const round=()=>{
- const rd=R[r];drawDots();setPic("before");cap.innerHTML=`<b>回合 ${r+1}・${esc(rd.t)}</b>　${esc(rd.scene)}`;
- quiz("娜娜現在是什麼心情？",rd.q1,"nana",()=>
-  readAlong(rd.nana,()=>
-   quiz("Mia 聽到這句話，心裡是什麼感受？",rd.q2,"mia",()=>{
-    const afterMia=()=>miaReply(rd.mia,()=>shift(rd,()=>{r++;if(r<R.length){steps.innerHTML="";round();scrollTo({top:0,behavior:"smooth"});}else ending();}));
-    if(rd.choice)choose(rd,afterMia);else afterMia();})));
-};
-const start=()=>{steps.innerHTML="";round();};
-jaBox.onclick=()=>{jaOn=!jaOn;jaBox.setAttribute("aria-pressed",jaOn);jaBox.textContent=jaOn?"日文：開啟":"日文：關閉";
- const all=document.querySelectorAll(".ja");all.forEach(e=>e.hidden=!jaOn);
- jaHint.textContent=jaOn&&!all.length?"台詞出現時，日文會顯示在英文下面。":"";};
-start();
+ const rd=R[r];stopAll();if(curListen)curListen.cancel();drawDots();steps.innerHTML="";panel.scrollTop=0;setPic("before");
+ cap.innerHTML=`<b>回合 ${r+1}・${esc(rd.t)}</b>　${esc(rd.scene)}`;
+ const afterMia=()=>miaReply(rd.mia,()=>shift(rd,()=>{r++;if(r<R.length)round();else ending();}));
+ const afterRead=()=>rd.choice?choose(rd,afterMia):afterMia();
+ const read=()=>readAlong(rd.nana,afterRead);
+ if(rd.guess)quiz("娜娜現在是什麼心情？（這一場只猜這一次）",rd.q1,"nana",read);else read();};
+jaBox.onclick=()=>{jaOn=!jaOn;jaBox.setAttribute("aria-pressed",jaOn);jaBox.textContent=jaOn?"日文：開":"日文：關";
+ document.querySelectorAll(".ja").forEach(e=>e.hidden=!jaOn);};
+round();
 }
 </script>
 </body>
