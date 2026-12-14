@@ -39,7 +39,7 @@ button.small{min-height:36px;padding:4px 12px;font-size:14px}
 button.picked{border-color:var(--lamp);background:rgba(242,183,122,.16)}
 button.dim{opacity:.55}
 button:disabled{cursor:default}
-button[hidden]{display:none}
+.opt>span{display:block}
 .fb{margin:8px 0 0;font-size:15px}
 .fb.ok{color:var(--ink)}.fb.no{color:var(--soft)}
 .who{font-size:13px;color:var(--soft);margin:0 0 2px}
@@ -89,6 +89,8 @@ button.playing{background:var(--rose);border-color:var(--rose);color:#2b1a18}
 @keyframes nod{50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.nod svg{animation:none}}
 .react.glow{box-shadow:0 0 14px rgba(242,183,122,.35)}
+/* 有 hidden 的東西一律不顯示（放在最後，蓋過 .row 的 display:flex） */
+[hidden],.row[hidden],.opt>span[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -523,7 +525,7 @@ const miaReply=(line,next)=>{
  const go=d.querySelector('[data-a="go"]');go.onclick=()=>{go.disabled=true;stopAll();next();};};
 /* 選了就算數，不能改 */
 const choose=(rd,next)=>{
- const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2><p class="hint">選了就不能改，故事會照著往下走。</p>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px;display:block">${esc(c.en)}</span><span class="ja" style="display:block"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh" style="display:block">${esc(c.zh)}</span></button>`).join("")}<div class="fb" aria-live="polite"></div><div class="row" hidden><button class="main" data-a="go">聽 Mia 怎麼說</button></div>`);
+ const d=add(`<h2>如果你是 Mia，你會說哪一句？</h2><p class="hint">選了就不能改，故事會照著往下走。</p>${rd.choice.map((c,i)=>`<button class="opt" data-i="${i}"><span class="en" style="font-size:17px">${esc(c.en)}</span><span class="ja"${jaOn?"":" hidden"}>${esc(c.ja)}</span><span class="zh">${esc(c.zh)}</span></button>`).join("")}<div class="fb" aria-live="polite"></div><div class="row" hidden><button class="main" data-a="go">聽 Mia 怎麼說</button></div>`);
  const fb=d.querySelector(".fb"),row=d.querySelector(".row"),go=d.querySelector('[data-a="go"]');
  d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const c=rd.choice[+b.dataset.i];d.querySelectorAll(".opt").forEach(x=>x.disabled=true);
   b.classList.add("picked");d.querySelectorAll(".opt").forEach(x=>{if(x!==b)x.classList.add("dim")});
